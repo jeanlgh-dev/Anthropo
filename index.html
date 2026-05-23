@@ -6,686 +6,250 @@
   <title>LINGE1126 — Révision · Anthropocène & Management</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <!-- === POLICES : modifiez ici si vous voulez changer === -->
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=DM+Mono&display=swap" rel="stylesheet" />
-
   <style>
-    /* =============================================
-       VARIABLES DE COULEUR — modifiez ici pour changer le thème
-    ============================================= */
     :root {
-      --bg:        #0e0f13;
-      --bg2:       #14161d;
-      --bg3:       #1c1f2b;
-      --surface:   #20243280;
-      --border:    #ffffff14;
-      --accent:    #6ee7b7;   /* vert menthe — accent principal */
-      --accent2:   #818cf8;   /* indigo — accent secondaire */
-      --accent3:   #f59e0b;   /* ambre — avertissements/pièges */
-      --text:      #e8eaf0;
-      --muted:     #7c8097;
-      --card-bg:   #181b26;
-      --radius:    12px;
-      --radius-lg: 20px;
-      --font-head: 'DM Serif Display', Georgia, serif;
-      --font-body: 'DM Sans', system-ui, sans-serif;
-      --font-mono: 'DM Mono', monospace;
+      --bg:#0e0f13;--bg2:#14161d;--bg3:#1c1f2b;--surface:#20243280;--border:#ffffff14;
+      --accent:#6ee7b7;--accent2:#818cf8;--accent3:#f59e0b;
+      --text:#e8eaf0;--muted:#7c8097;--card-bg:#181b26;
+      --radius:12px;--radius-lg:20px;
+      --font-head:'DM Serif Display',Georgia,serif;
+      --font-body:'DM Sans',system-ui,sans-serif;
+      --font-mono:'DM Mono',monospace;
     }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:15px;line-height:1.7;min-height:100vh;}
+    a{color:var(--accent);text-decoration:none;}
+    a:hover{text-decoration:underline;}
+    img{max-width:100%;border-radius:var(--radius);display:block;}
 
-    /* =============================================
-       RESET & BASE
-    ============================================= */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--font-body);
-      font-size: 15px;
-      line-height: 1.7;
-      min-height: 100vh;
-    }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    img { max-width: 100%; border-radius: var(--radius); display: block; }
+    /* NAV */
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(14,15,19,0.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:0 1.5rem;height:58px;display:flex;align-items:center;justify-content:space-between;}
+    .nav-brand{font-family:var(--font-head);font-size:1.05rem;color:var(--accent);letter-spacing:0.01em;white-space:nowrap;}
+    .nav-links{display:flex;gap:0.25rem;list-style:none;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;}
+    .nav-links::-webkit-scrollbar{display:none;}
+    .nav-links a{display:block;padding:0.3rem 0.65rem;border-radius:6px;font-size:0.8rem;font-weight:500;color:var(--muted);transition:color 0.2s,background 0.2s;white-space:nowrap;}
+    .nav-links a:hover,.nav-links a.active{color:var(--text);background:var(--bg3);text-decoration:none;}
+    .burger{display:none;flex-direction:column;gap:4px;cursor:pointer;padding:6px;}
+    .burger span{width:22px;height:2px;background:var(--text);border-radius:2px;transition:0.3s;}
+    .mobile-menu{display:none;position:fixed;top:58px;left:0;right:0;z-index:99;background:var(--bg2);border-bottom:1px solid var(--border);padding:0.75rem 1.5rem 1rem;}
+    .mobile-menu.open{display:block;}
+    .mobile-menu a{display:block;padding:0.55rem 0;font-size:0.9rem;font-weight:500;color:var(--muted);border-bottom:1px solid var(--border);transition:color 0.2s;}
+    .mobile-menu a:last-child{border-bottom:none;}
+    .mobile-menu a:hover{color:var(--accent);text-decoration:none;}
 
-    /* =============================================
-       NAVIGATION FIXE
-    ============================================= */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      background: rgba(14,15,19,0.88);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border);
-      padding: 0 1.5rem;
-      height: 58px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .nav-brand {
-      font-family: var(--font-head);
-      font-size: 1.05rem;
-      color: var(--accent);
-      letter-spacing: 0.01em;
-      white-space: nowrap;
-    }
-    .nav-links {
-      display: flex;
-      gap: 0.25rem;
-      list-style: none;
-      overflow-x: auto;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
-    }
-    .nav-links::-webkit-scrollbar { display: none; }
-    .nav-links a {
-      display: block;
-      padding: 0.3rem 0.7rem;
-      border-radius: 6px;
-      font-size: 0.82rem;
-      font-weight: 500;
-      color: var(--muted);
-      transition: color 0.2s, background 0.2s;
-      white-space: nowrap;
-    }
-    .nav-links a:hover, .nav-links a.active {
-      color: var(--text);
-      background: var(--bg3);
-      text-decoration: none;
-    }
+    /* LAYOUT */
+    main{padding-top:58px;}
+    .container{max-width:860px;margin:0 auto;padding:0 1.25rem;}
+    section{padding:3.5rem 0 1.5rem;scroll-margin-top:70px;}
 
-    /* Burger mobile */
-    .burger { display: none; flex-direction: column; gap: 4px; cursor: pointer; padding: 6px; }
-    .burger span { width: 22px; height: 2px; background: var(--text); border-radius: 2px; transition: 0.3s; }
-    .mobile-menu {
-      display: none;
-      position: fixed;
-      top: 58px; left: 0; right: 0;
-      z-index: 99;
-      background: var(--bg2);
-      border-bottom: 1px solid var(--border);
-      padding: 0.75rem 1.5rem 1rem;
-    }
-    .mobile-menu.open { display: block; }
-    .mobile-menu a {
-      display: block;
-      padding: 0.55rem 0;
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: var(--muted);
-      border-bottom: 1px solid var(--border);
-      transition: color 0.2s;
-    }
-    .mobile-menu a:last-child { border-bottom: none; }
-    .mobile-menu a:hover { color: var(--accent); text-decoration: none; }
+    /* HERO */
+    .hero{padding:5rem 0 3rem;text-align:center;position:relative;overflow:hidden;}
+    .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(110,231,183,0.08) 0%,transparent 70%);pointer-events:none;}
+    .hero-badge{display:inline-block;padding:0.3rem 0.9rem;background:rgba(110,231,183,0.1);border:1px solid rgba(110,231,183,0.25);border-radius:99px;font-size:0.78rem;font-weight:600;color:var(--accent);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:1.5rem;}
+    .hero h1{font-family:var(--font-head);font-size:clamp(2rem,6vw,3.6rem);line-height:1.15;color:var(--text);margin-bottom:1rem;}
+    .hero h1 em{font-style:italic;color:var(--accent);}
+    .hero-sub{font-size:1rem;color:var(--muted);max-width:480px;margin:0 auto 2.5rem;}
+    .hero-stats{display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;}
+    .hero-stat .num{font-family:var(--font-head);font-size:2rem;color:var(--accent);line-height:1;}
+    .hero-stat .label{font-size:0.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;}
 
-    /* =============================================
-       LAYOUT PRINCIPAL
-    ============================================= */
-    main { padding-top: 58px; }
-    .container {
-      max-width: 860px;
-      margin: 0 auto;
-      padding: 0 1.25rem;
-    }
-    section {
-      padding: 4rem 0 2rem;
-      scroll-margin-top: 70px;
-    }
+    /* SECTION HEADERS */
+    .section-label{display:flex;align-items:center;gap:0.6rem;font-size:0.75rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:0.6rem;}
+    .section-label .dot{width:6px;height:6px;background:var(--accent);border-radius:50%;}
+    .section-title{font-family:var(--font-head);font-size:clamp(1.6rem,4vw,2.4rem);color:var(--text);margin-bottom:0.5rem;line-height:1.2;}
+    .section-desc{color:var(--muted);margin-bottom:2rem;max-width:560px;}
+    .divider{height:1px;background:var(--border);margin:3rem 0;}
 
-    /* =============================================
-       HERO
-    ============================================= */
-    .hero {
-      padding: 5rem 0 3rem;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-    .hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(110,231,183,0.08) 0%, transparent 70%);
-      pointer-events: none;
-    }
-    .hero-badge {
-      display: inline-block;
-      padding: 0.3rem 0.9rem;
-      background: rgba(110,231,183,0.1);
-      border: 1px solid rgba(110,231,183,0.25);
-      border-radius: 99px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--accent);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin-bottom: 1.5rem;
-    }
-    .hero h1 {
-      font-family: var(--font-head);
-      font-size: clamp(2.2rem, 6vw, 3.8rem);
-      line-height: 1.15;
-      color: var(--text);
-      margin-bottom: 1rem;
-    }
-    .hero h1 em {
-      font-style: italic;
-      color: var(--accent);
-    }
-    .hero-sub {
-      font-size: 1rem;
-      color: var(--muted);
-      max-width: 480px;
-      margin: 0 auto 2.5rem;
-    }
-    .hero-stats {
-      display: flex;
-      justify-content: center;
-      gap: 2rem;
-      flex-wrap: wrap;
-    }
-    .hero-stat {
-      text-align: center;
-    }
-    .hero-stat .num {
-      font-family: var(--font-head);
-      font-size: 2rem;
-      color: var(--accent);
-      line-height: 1;
-    }
-    .hero-stat .label {
-      font-size: 0.78rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
+    /* CARDS */
+    .card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem;margin-bottom:1rem;transition:border-color 0.25s,transform 0.25s,box-shadow 0.25s;}
+    .card:hover{border-color:rgba(110,231,183,0.2);transform:translateY(-2px);box-shadow:0 8px 32px rgba(0,0,0,0.3);}
+    .card-title{font-weight:600;font-size:0.95rem;margin-bottom:0.6rem;display:flex;align-items:center;gap:0.5rem;}
+    .card-body{font-size:0.88rem;color:var(--muted);}
+    .card-body ul{list-style:none;padding:0;}
+    .card-body ul li{padding:0.2rem 0 0.2rem 1.1rem;position:relative;line-height:1.5;}
+    .card-body ul li::before{content:'→';position:absolute;left:0;color:var(--accent);font-size:0.8rem;}
 
-    /* =============================================
-       TITRES DE SECTION
-    ============================================= */
-    .section-label {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 0.6rem;
-    }
-    .section-label .dot {
-      width: 6px; height: 6px;
-      background: var(--accent);
-      border-radius: 50%;
-    }
-    .section-title {
-      font-family: var(--font-head);
-      font-size: clamp(1.6rem, 4vw, 2.4rem);
-      color: var(--text);
-      margin-bottom: 0.5rem;
-      line-height: 1.2;
-    }
-    .section-desc {
-      color: var(--muted);
-      margin-bottom: 2rem;
-      max-width: 560px;
-    }
-    .divider {
-      height: 1px;
-      background: var(--border);
-      margin: 3.5rem 0;
-    }
+    /* GRIDS */
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+    @media(max-width:640px){.grid2{grid-template-columns:1fr;}}
+    .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:0.75rem;}
+    @media(max-width:640px){.grid3{grid-template-columns:1fr;}}
+    @media(min-width:641px) and (max-width:800px){.grid3{grid-template-columns:1fr 1fr;}}
 
-    /* =============================================
-       CARTES GÉNÉRIQUES
-    ============================================= */
-    .card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 1.5rem;
-      margin-bottom: 1rem;
-      transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
-    }
-    .card:hover {
-      border-color: rgba(110,231,183,0.2);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
-    }
-    .card-title {
-      font-weight: 600;
-      font-size: 0.95rem;
-      margin-bottom: 0.6rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-    .card-body {
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-    .card-body ul {
-      list-style: none;
-      padding: 0;
-    }
-    .card-body ul li {
-      padding: 0.2rem 0 0.2rem 1.1rem;
-      position: relative;
-      line-height: 1.5;
-    }
-    .card-body ul li::before {
-      content: '→';
-      position: absolute; left: 0;
-      color: var(--accent);
-      font-size: 0.8rem;
-    }
+    /* BADGES */
+    .badge{display:inline-block;padding:0.2rem 0.65rem;border-radius:99px;font-size:0.73rem;font-weight:600;letter-spacing:0.03em;}
+    .badge-green{background:rgba(110,231,183,0.15);color:#6ee7b7;}
+    .badge-indigo{background:rgba(129,140,248,0.15);color:#a5b4fc;}
+    .badge-amber{background:rgba(245,158,11,0.15);color:#fbbf24;}
+    .badge-red{background:rgba(239,68,68,0.15);color:#f87171;}
+    .badge-blue{background:rgba(56,189,248,0.15);color:#7dd3fc;}
 
-    /* =============================================
-       GRILLE 2 COLONNES
-    ============================================= */
-    .grid2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-    }
-    @media (max-width: 640px) { .grid2 { grid-template-columns: 1fr; } }
-    .grid3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.75rem;
-    }
-    @media (max-width: 640px) { .grid3 { grid-template-columns: 1fr; } }
-    @media (min-width: 641px) and (max-width: 800px) { .grid3 { grid-template-columns: 1fr 1fr; } }
+    /* PACKAGE FLOW */
+    .package-flow{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem 1.5rem;margin:1.25rem 0;overflow-x:auto;}
+    .package-flow-inner{display:flex;align-items:center;gap:0.5rem;min-width:max-content;}
+    .flow-pill{padding:0.45rem 1rem;border-radius:99px;font-size:0.8rem;font-weight:600;white-space:nowrap;border:1px solid transparent;transition:transform 0.2s;}
+    .flow-pill:hover{transform:scale(1.07);}
+    .flow-arrow{color:var(--muted);font-size:1rem;}
+    .fp-1{background:rgba(110,231,183,0.12);color:#6ee7b7;border-color:rgba(110,231,183,0.25);}
+    .fp-2{background:rgba(129,140,248,0.12);color:#a5b4fc;border-color:rgba(129,140,248,0.25);}
+    .fp-3{background:rgba(56,189,248,0.12);color:#7dd3fc;border-color:rgba(56,189,248,0.25);}
+    .fp-4{background:rgba(245,158,11,0.12);color:#fbbf24;border-color:rgba(245,158,11,0.25);}
+    .fp-5{background:rgba(239,68,68,0.12);color:#f87171;border-color:rgba(239,68,68,0.25);}
 
-    /* =============================================
-       BADGES / PILLS
-    ============================================= */
-    .badge {
-      display: inline-block;
-      padding: 0.2rem 0.65rem;
-      border-radius: 99px;
-      font-size: 0.73rem;
-      font-weight: 600;
-      letter-spacing: 0.03em;
-    }
-    .badge-green  { background: rgba(110,231,183,0.15); color: #6ee7b7; }
-    .badge-indigo { background: rgba(129,140,248,0.15); color: #a5b4fc; }
-    .badge-amber  { background: rgba(245,158,11,0.15);  color: #fbbf24; }
-    .badge-red    { background: rgba(239,68,68,0.15);   color: #f87171; }
-    .badge-blue   { background: rgba(56,189,248,0.15);  color: #7dd3fc; }
-    .badge-pink   { background: rgba(236,72,153,0.15);  color: #f9a8d4; }
+    /* TABLES */
+    .table-wrap{overflow-x:auto;border-radius:var(--radius);margin:1rem 0;}
+    table.rev{width:100%;border-collapse:collapse;font-size:0.86rem;}
+    table.rev th{background:var(--bg3);color:var(--muted);font-weight:600;font-size:0.78rem;letter-spacing:0.05em;text-transform:uppercase;padding:0.7rem 1rem;text-align:left;border-bottom:1px solid var(--border);}
+    table.rev td{padding:0.65rem 1rem;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.5;}
+    table.rev tr:last-child td{border-bottom:none;}
+    table.rev tr:hover td{background:rgba(255,255,255,0.02);}
+    table.rev td:first-child{color:var(--accent);font-weight:600;white-space:nowrap;}
 
-    /* =============================================
-       SECTION 1 — NOTIONS CLÉS
-    ============================================= */
+    /* LOOP DIAGRAM */
+    .loop-diagram{display:flex;flex-wrap:wrap;align-items:center;gap:0.5rem;margin:1rem 0;padding:1rem 1.25rem;background:var(--bg3);border-radius:var(--radius);border:1px solid var(--border);}
+    .loop-box{padding:0.45rem 1rem;border-radius:var(--radius);font-size:0.82rem;font-weight:600;background:rgba(56,189,248,0.1);color:#7dd3fc;border:1px solid rgba(56,189,248,0.2);}
+    .loop-arrow{color:var(--muted);font-size:1.1rem;}
 
-    /* Package de contrôle — schéma ASCII-like */
-    .package-flow {
-      background: var(--bg3);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.25rem 1.5rem;
-      margin: 1.25rem 0;
-      overflow-x: auto;
-    }
-    .package-flow-inner {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      min-width: max-content;
-    }
-    .flow-pill {
-      padding: 0.45rem 1rem;
-      border-radius: 99px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      white-space: nowrap;
-      border: 1px solid transparent;
-      transition: transform 0.2s;
-    }
-    .flow-pill:hover { transform: scale(1.07); }
-    .flow-arrow { color: var(--muted); font-size: 1rem; }
-    .fp-1 { background: rgba(110,231,183,0.12); color: #6ee7b7; border-color: rgba(110,231,183,0.25); }
-    .fp-2 { background: rgba(129,140,248,0.12); color: #a5b4fc; border-color: rgba(129,140,248,0.25); }
-    .fp-3 { background: rgba(56,189,248,0.12);  color: #7dd3fc; border-color: rgba(56,189,248,0.25); }
-    .fp-4 { background: rgba(245,158,11,0.12);  color: #fbbf24; border-color: rgba(245,158,11,0.25); }
-    .fp-5 { background: rgba(239,68,68,0.12);   color: #f87171; border-color: rgba(239,68,68,0.25); }
+    /* FORMULA */
+    .formula-block{font-family:var(--font-mono);font-size:0.84rem;background:var(--bg3);border-left:3px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0;padding:1rem 1.25rem;margin:0.75rem 0;color:var(--text);line-height:1.7;overflow-x:auto;}
+    .def-list{margin:0;}
+    .def-list dt{font-weight:700;color:var(--accent);font-size:0.88rem;margin-top:1rem;}
+    .def-list dd{color:var(--muted);font-size:0.86rem;margin-left:0;padding-left:1rem;border-left:2px solid var(--border);}
 
-    /* Tableau responsive */
-    .table-wrap { overflow-x: auto; border-radius: var(--radius); margin: 1rem 0; }
-    table.rev {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.86rem;
-    }
-    table.rev th {
-      background: var(--bg3);
-      color: var(--muted);
-      font-weight: 600;
-      font-size: 0.78rem;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      padding: 0.7rem 1rem;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-    }
-    table.rev td {
-      padding: 0.65rem 1rem;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-      line-height: 1.5;
-    }
-    table.rev tr:last-child td { border-bottom: none; }
-    table.rev tr:hover td { background: rgba(255,255,255,0.02); }
-    table.rev td:first-child { color: var(--accent); font-weight: 600; white-space: nowrap; }
+    /* PIÈGES */
+    .piege-card{background:rgba(245,158,11,0.05);border:1px solid rgba(245,158,11,0.2);border-radius:var(--radius);padding:1rem 1.25rem;margin-bottom:0.75rem;display:flex;gap:0.9rem;align-items:flex-start;transition:border-color 0.2s,background 0.2s;}
+    .piege-card:hover{background:rgba(245,158,11,0.09);border-color:rgba(245,158,11,0.35);}
+    .piege-icon{font-size:1.2rem;flex-shrink:0;margin-top:0.1rem;}
+    .piege-text{font-size:0.88rem;line-height:1.55;color:var(--muted);}
+    .piege-text strong{color:var(--text);}
 
-    /* Boucle cybernétique */
-    .loop-diagram {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.5rem;
-      margin: 1rem 0;
-      padding: 1rem 1.25rem;
-      background: var(--bg3);
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-    }
-    .loop-box {
-      padding: 0.45rem 1rem;
-      border-radius: var(--radius);
-      font-size: 0.82rem;
-      font-weight: 600;
-      background: rgba(56,189,248,0.1);
-      color: #7dd3fc;
-      border: 1px solid rgba(56,189,248,0.2);
-    }
-    .loop-arrow { color: var(--muted); font-size: 1.1rem; }
+    /* EXEMPLES */
+    .example-card{border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--border);margin-bottom:1rem;transition:border-color 0.25s,transform 0.25s;}
+    .example-card:hover{border-color:rgba(129,140,248,0.3);transform:translateY(-2px);}
+    .example-img{width:100%;height:140px;object-fit:cover;border-radius:0;display:block;}
+    .example-img-placeholder{width:100%;height:140px;background:linear-gradient(135deg,var(--bg3) 0%,#1e2235 100%);display:flex;align-items:center;justify-content:center;font-size:2.5rem;color:var(--muted);}
+    .example-body{padding:1rem 1.25rem;background:var(--card-bg);}
+    .example-title{font-weight:600;font-size:0.9rem;margin-bottom:0.35rem;display:flex;align-items:center;gap:0.5rem;}
+    .example-desc{font-size:0.82rem;color:var(--muted);line-height:1.5;}
 
-    /* =============================================
-       SECTION 2 — FORMULES
-    ============================================= */
-    .formula-block {
-      font-family: var(--font-mono);
-      font-size: 0.84rem;
-      background: var(--bg3);
-      border-left: 3px solid var(--accent);
-      border-radius: 0 var(--radius) var(--radius) 0;
-      padding: 1rem 1.25rem;
-      margin: 0.75rem 0;
-      color: var(--text);
-      line-height: 1.7;
-      overflow-x: auto;
-    }
-    .formula-block .comment {
-      color: var(--muted);
-      font-size: 0.8rem;
-    }
-    .def-list { margin: 0; }
-    .def-list dt {
-      font-weight: 700;
-      color: var(--accent);
-      font-size: 0.88rem;
-      margin-top: 1rem;
-    }
-    .def-list dd {
-      color: var(--muted);
-      font-size: 0.86rem;
-      margin-left: 0;
-      padding-left: 1rem;
-      border-left: 2px solid var(--border);
-    }
+    /* CHECKLIST */
+    .checklist-wrap{display:flex;flex-direction:column;gap:0.5rem;}
+    .check-item{display:flex;align-items:flex-start;gap:0.9rem;padding:0.8rem 1rem;background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);cursor:pointer;transition:border-color 0.2s,background 0.2s,opacity 0.3s;user-select:none;}
+    .check-item:hover{border-color:rgba(110,231,183,0.2);}
+    .check-item.done{opacity:0.55;border-color:rgba(110,231,183,0.3);background:rgba(110,231,183,0.04);}
+    .check-box-custom{width:20px;height:20px;border:2px solid var(--muted);border-radius:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:border-color 0.2s,background 0.2s;}
+    .check-item.done .check-box-custom{background:var(--accent);border-color:var(--accent);}
+    .check-tick{display:none;font-size:0.8rem;color:#0e0f13;font-weight:700;}
+    .check-item.done .check-tick{display:block;}
+    .check-label{font-size:0.88rem;line-height:1.5;color:var(--text);flex:1;}
+    .check-item.done .check-label{text-decoration:line-through;color:var(--muted);}
+    .progress-bar-wrap{height:6px;background:var(--bg3);border-radius:3px;overflow:hidden;margin:1rem 0 0.5rem;}
+    .progress-bar{height:100%;background:var(--accent);border-radius:3px;transition:width 0.4s cubic-bezier(0.4,0,0.2,1);width:0%;}
+    .progress-label{font-size:0.78rem;color:var(--muted);text-align:right;}
 
-    /* =============================================
-       SECTION 3 — PIÈGES
-    ============================================= */
-    .piege-card {
-      background: rgba(245,158,11,0.05);
-      border: 1px solid rgba(245,158,11,0.2);
-      border-radius: var(--radius);
-      padding: 1rem 1.25rem;
-      margin-bottom: 0.75rem;
-      display: flex;
-      gap: 0.9rem;
-      align-items: flex-start;
-      transition: border-color 0.2s, background 0.2s;
-    }
-    .piege-card:hover {
-      background: rgba(245,158,11,0.09);
-      border-color: rgba(245,158,11,0.35);
-    }
-    .piege-icon {
-      font-size: 1.2rem;
-      flex-shrink: 0;
-      margin-top: 0.1rem;
-    }
-    .piege-text {
-      font-size: 0.88rem;
-      line-height: 1.55;
-      color: var(--muted);
-    }
-    .piege-text strong { color: var(--text); }
+    /* QCM BOX */
+    .qcm-box{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem 1.5rem;margin:1.5rem 0;display:flex;gap:1rem;align-items:flex-start;}
+    .qcm-icon{font-size:1.5rem;flex-shrink:0;}
+    .qcm-content{flex:1;}
+    .qcm-title{font-weight:700;font-size:0.9rem;margin-bottom:0.35rem;color:var(--accent);}
+    .qcm-body{font-size:0.84rem;color:var(--muted);line-height:1.55;font-family:var(--font-mono);}
 
-    /* =============================================
-       SECTION 4 — EXEMPLES
-    ============================================= */
-    .example-card {
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      border: 1px solid var(--border);
-      margin-bottom: 1rem;
-      transition: border-color 0.25s, transform 0.25s;
-    }
-    .example-card:hover {
-      border-color: rgba(129,140,248,0.3);
-      transform: translateY(-2px);
-    }
-    .example-img {
-      width: 100%;
-      height: 140px;
-      object-fit: cover;
-      border-radius: 0;
-      display: block;
-    }
-    /* Bloc image placeholder si pas d'image réelle */
-    .example-img-placeholder {
-      width: 100%;
-      height: 140px;
-      background: linear-gradient(135deg, var(--bg3) 0%, #1e2235 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2.5rem;
-      color: var(--muted);
-    }
-    .example-body {
-      padding: 1rem 1.25rem;
-      background: var(--card-bg);
-    }
-    .example-title {
-      font-weight: 600;
-      font-size: 0.9rem;
-      margin-bottom: 0.35rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-    .example-desc {
-      font-size: 0.82rem;
-      color: var(--muted);
-      line-height: 1.5;
-    }
+    /* ===== QUIZ SECTION ===== */
+    #quiz-section{padding:3.5rem 0 1.5rem;scroll-margin-top:70px;}
+    .quiz-intro{margin-bottom:1.5rem;}
+    .quiz-score-bar{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem 1.5rem;margin-bottom:1.5rem;display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;}
+    .quiz-score-num{font-family:var(--font-head);font-size:2.5rem;color:var(--accent);line-height:1;white-space:nowrap;}
+    .quiz-score-label{font-size:0.82rem;color:var(--muted);}
+    .quiz-progress-wrap{flex:1;min-width:140px;}
+    .quiz-progress-track{height:8px;background:var(--bg);border-radius:4px;overflow:hidden;margin-bottom:4px;}
+    .quiz-progress-fill{height:100%;background:var(--accent);border-radius:4px;transition:width 0.4s ease;}
+    .quiz-progress-text{font-size:0.78rem;color:var(--muted);}
+    .quiz-btn-row{display:flex;gap:0.5rem;flex-wrap:wrap;}
+    .quiz-btn{padding:0.45rem 1.1rem;border-radius:99px;font-size:0.82rem;font-weight:600;cursor:pointer;font-family:var(--font-body);transition:all 0.2s;border:1px solid var(--border);background:var(--bg3);color:var(--muted);}
+    .quiz-btn:hover{border-color:rgba(110,231,183,0.35);color:var(--text);}
+    .quiz-btn.primary{background:rgba(110,231,183,0.12);border-color:rgba(110,231,183,0.3);color:var(--accent);}
+    .quiz-btn.primary:hover{background:rgba(110,231,183,0.2);}
 
-    /* =============================================
-       SECTION 5 — CHECK-LIST
-    ============================================= */
-    .checklist-wrap { display: flex; flex-direction: column; gap: 0.5rem; }
-    .check-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.9rem;
-      padding: 0.8rem 1rem;
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      cursor: pointer;
-      transition: border-color 0.2s, background 0.2s, opacity 0.3s;
-      user-select: none;
-    }
-    .check-item:hover { border-color: rgba(110,231,183,0.2); }
-    .check-item.done {
-      opacity: 0.55;
-      border-color: rgba(110,231,183,0.3);
-      background: rgba(110,231,183,0.04);
-    }
-    .check-box-custom {
-      width: 20px; height: 20px;
-      border: 2px solid var(--muted);
-      border-radius: 5px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      transition: border-color 0.2s, background 0.2s;
-    }
-    .check-item.done .check-box-custom {
-      background: var(--accent);
-      border-color: var(--accent);
-    }
-    .check-tick { display: none; font-size: 0.8rem; color: #0e0f13; font-weight: 700; }
-    .check-item.done .check-tick { display: block; }
-    .check-label {
-      font-size: 0.88rem;
-      line-height: 1.5;
-      color: var(--text);
-      flex: 1;
-    }
-    .check-item.done .check-label { text-decoration: line-through; color: var(--muted); }
-    .progress-bar-wrap {
-      height: 6px;
-      background: var(--bg3);
-      border-radius: 3px;
-      overflow: hidden;
-      margin: 1rem 0 0.5rem;
-    }
-    .progress-bar {
-      height: 100%;
-      background: var(--accent);
-      border-radius: 3px;
-      transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-      width: 0%;
-    }
-    .progress-label {
-      font-size: 0.78rem;
-      color: var(--muted);
-      text-align: right;
-    }
+    .quiz-card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem;margin-bottom:0.75rem;transition:border-color 0.25s;}
+    .quiz-card.answered-correct{border-color:rgba(110,231,183,0.4);background:rgba(110,231,183,0.04);}
+    .quiz-card.answered-wrong{border-color:rgba(239,68,68,0.4);background:rgba(239,68,68,0.04);}
+    .quiz-card.answered-skipped{border-color:rgba(245,158,11,0.3);}
+    .quiz-q-header{display:flex;align-items:flex-start;gap:0.75rem;margin-bottom:0.75rem;}
+    .quiz-q-num{width:28px;height:28px;border-radius:50%;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700;color:var(--muted);flex-shrink:0;}
+    .quiz-card.answered-correct .quiz-q-num{background:rgba(110,231,183,0.15);border-color:rgba(110,231,183,0.3);color:#6ee7b7;}
+    .quiz-card.answered-wrong .quiz-q-num{background:rgba(239,68,68,0.15);border-color:rgba(239,68,68,0.3);color:#f87171;}
+    .quiz-question{font-weight:600;font-size:0.9rem;line-height:1.5;flex:1;}
+    .quiz-answer-wrap{margin-top:0.5rem;}
+    .quiz-user-input{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:0.6rem 0.9rem;color:var(--text);font-family:var(--font-body);font-size:0.86rem;resize:vertical;min-height:60px;transition:border-color 0.2s;outline:none;}
+    .quiz-user-input:focus{border-color:rgba(110,231,183,0.35);}
+    .quiz-user-input:disabled{opacity:0.6;cursor:default;}
+    .quiz-reveal-btn{margin-top:0.6rem;padding:0.38rem 0.9rem;border-radius:99px;font-size:0.8rem;font-weight:600;cursor:pointer;font-family:var(--font-body);border:1px solid var(--border);background:var(--bg3);color:var(--muted);transition:all 0.2s;}
+    .quiz-reveal-btn:hover{border-color:rgba(110,231,183,0.3);color:var(--text);}
+    .quiz-reveal-btn:disabled{opacity:0.4;cursor:default;}
+    .quiz-correct-answer{margin-top:0.6rem;padding:0.7rem 1rem;background:rgba(110,231,183,0.07);border:1px solid rgba(110,231,183,0.2);border-radius:var(--radius);font-size:0.84rem;color:var(--text);display:none;line-height:1.55;}
+    .quiz-correct-answer.show{display:block;}
+    .quiz-correct-answer .ans-label{font-size:0.73rem;font-weight:700;color:var(--accent);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:0.3rem;}
+    .quiz-self-btns{display:flex;gap:0.5rem;margin-top:0.6rem;}
+    .quiz-self-btn{padding:0.35rem 0.9rem;border-radius:99px;font-size:0.78rem;font-weight:600;cursor:pointer;font-family:var(--font-body);border:1px solid;transition:all 0.2s;}
+    .quiz-self-btn.correct{border-color:rgba(110,231,183,0.35);color:#6ee7b7;background:rgba(110,231,183,0.08);}
+    .quiz-self-btn.correct:hover{background:rgba(110,231,183,0.18);}
+    .quiz-self-btn.wrong{border-color:rgba(239,68,68,0.35);color:#f87171;background:rgba(239,68,68,0.08);}
+    .quiz-self-btn.wrong:hover{background:rgba(239,68,68,0.18);}
+    .quiz-self-btn:disabled{opacity:0.4;cursor:default;}
 
-    /* =============================================
-       QCM REMINDER BOX
-    ============================================= */
-    .qcm-box {
-      background: var(--bg3);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.25rem 1.5rem;
-      margin: 1.5rem 0;
-      display: flex;
-      gap: 1rem;
-      align-items: flex-start;
-    }
-    .qcm-icon { font-size: 1.5rem; flex-shrink: 0; }
-    .qcm-content { flex: 1; }
-    .qcm-title { font-weight: 700; font-size: 0.9rem; margin-bottom: 0.35rem; color: var(--accent); }
-    .qcm-body { font-size: 0.84rem; color: var(--muted); line-height: 1.55; font-family: var(--font-mono); }
+    /* FOOTER */
+    footer{margin-top:4rem;border-top:1px solid var(--border);padding:2rem 1.25rem;text-align:center;font-size:0.8rem;color:var(--muted);}
+    footer span{color:var(--accent);}
 
-    /* =============================================
-       FOOTER
-    ============================================= */
-    footer {
-      margin-top: 4rem;
-      border-top: 1px solid var(--border);
-      padding: 2rem 1.25rem;
-      text-align: center;
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-    footer span { color: var(--accent); }
+    /* REVEAL ANIM */
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity 0.55s ease,transform 0.55s ease;}
+    .reveal.visible{opacity:1;transform:translateY(0);}
 
-    /* =============================================
-       SCROLL REVEAL (JS)
-    ============================================= */
-    .reveal {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.55s ease, transform 0.55s ease;
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* =============================================
-       RESPONSIVE MISC
-    ============================================= */
-    @media (max-width: 640px) {
-      nav .nav-links { display: none; }
-      .burger { display: flex; }
-      .hero { padding: 3rem 0 2rem; }
-      .hero h1 { font-size: 2rem; }
-      section { padding: 2.5rem 0 1.5rem; }
+    @media(max-width:640px){
+      nav .nav-links{display:none;}
+      .burger{display:flex;}
+      .hero{padding:3rem 0 2rem;}
+      .hero h1{font-size:2rem;}
+      section{padding:2.5rem 0 1.5rem;}
+      .quiz-score-bar{gap:1rem;}
     }
   </style>
 </head>
 <body>
 
-<!-- =============================================
-     NAVIGATION FIXE
-============================================= -->
 <nav>
   <div class="nav-brand">LINGE1126 ✦ Anthropocène</div>
   <ul class="nav-links">
-    <!-- Modifiez les labels et ancres selon vos besoins -->
     <li><a href="#notions">📚 Notions</a></li>
     <li><a href="#formules">🔢 Formules</a></li>
     <li><a href="#pieges">⚠️ Pièges</a></li>
     <li><a href="#exemples">🏭 Exemples</a></li>
+    <li><a href="#quiz-section">🎯 Quiz</a></li>
     <li><a href="#checklist">✅ Check-list</a></li>
   </ul>
-  <!-- Burger menu mobile -->
-  <div class="burger" id="burger" aria-label="Menu mobile" tabindex="0">
-    <span></span><span></span><span></span>
-  </div>
+  <div class="burger" id="burger"><span></span><span></span><span></span></div>
 </nav>
 
-<!-- Menu mobile déroulant -->
 <div class="mobile-menu" id="mobileMenu">
   <a href="#notions" onclick="closeMobile()">📚 Notions clés</a>
   <a href="#formules" onclick="closeMobile()">🔢 Formules & définitions</a>
   <a href="#pieges" onclick="closeMobile()">⚠️ Pièges fréquents</a>
   <a href="#exemples" onclick="closeMobile()">🏭 Mini-exemples</a>
+  <a href="#quiz-section" onclick="closeMobile()">🎯 Quiz 30 questions</a>
   <a href="#checklist" onclick="closeMobile()">✅ Check-list finale</a>
 </div>
 
 <main>
-<!-- =============================================
-     HERO — modifiez le titre, sous-titre et stats
-============================================= -->
 <section class="hero" id="top">
   <div class="container">
     <div class="hero-badge">Plan de révision</div>
     <h1>Manager les organisations<br>à l'ère de l'<em>Anthropocène</em></h1>
-    <p class="hero-sub">LINGE1126 · Maxence Postaire — Tout l'essentiel pour viser 14/20 au QCM final.</p>
+    <p class="hero-sub">LINGE1126 · Maxence Postaire — Notions, formules, pièges, exemples et quiz 30 questions pour viser 14/20.</p>
     <div class="hero-stats">
-      <!-- === Modifiez les chiffres/labels ici === -->
       <div class="hero-stat"><div class="num">5</div><div class="label">Types de contrôle</div></div>
-      <div class="hero-stat"><div class="num">6</div><div class="label">Séances couvertes</div></div>
+      <div class="hero-stat"><div class="num">30</div><div class="label">Questions quiz</div></div>
       <div class="hero-stat"><div class="num">20</div><div class="label">Questions QCM</div></div>
       <div class="hero-stat"><div class="num">14+</div><div class="label">Objectif /20</div></div>
     </div>
@@ -694,9 +258,7 @@
 
 <div class="container">
 
-<!-- =============================================
-     SECTION 1 — NOTIONS CLÉS
-============================================= -->
+<!-- ===================== SECTION 1 — NOTIONS ===================== -->
 <section id="notions">
   <div class="reveal">
     <div class="section-label"><span class="dot"></span>Section 1</div>
@@ -704,274 +266,160 @@
     <p class="section-desc">Le fil conducteur du cours : l'Anthropocène comme contexte, les organisations comme acteurs, le contrôle de gestion comme réponse.</p>
   </div>
 
-  <!-- === Anthropocène === -->
   <div class="reveal card">
-    <div class="card-title"><span class="badge badge-blue">S1</span> L'Anthropocène — contexte géologique</div>
-    <div class="card-body">
-      <ul>
-        <li>Époque géologique marquée par l'influence <strong style="color:var(--text)">humaine</strong> sur les processus géologiques</li>
-        <li>Holocène (–12 000 ans) → Anthropocène : accélération depuis ~50 ans</li>
-        <li>Preuves : béton, plastiques, stratigraphie urbaine, technofossiles (Zalasiewicz et al., 2017)</li>
-        <li>6ème extinction de masse : <strong style="color:var(--text)">–73 %</strong> taille des populations animales en 50 ans</li>
-        <li>Concept contesté → alternatives : <em>Capitalocene, Econocene, Misanthropocene</em></li>
-      </ul>
-    </div>
+    <div class="card-title"><span class="badge badge-blue">S1</span> L'Anthropocène</div>
+    <div class="card-body"><ul>
+      <li>Époque géologique marquée par l'influence <strong style="color:var(--text)">humaine</strong> sur les processus géologiques</li>
+      <li>Holocène (–12 000 ans) → Anthropocène : accélération depuis ~50 ans</li>
+      <li>Preuves : béton, plastiques, stratigraphie urbaine, technofossiles (Zalasiewicz et al., 2017)</li>
+      <li>6ème extinction de masse : <strong style="color:var(--text)">–73 %</strong> taille des populations animales en 50 ans</li>
+      <li>Concept contesté → alternatives : <em>Capitalocene, Econocene, Misanthropocene</em></li>
+    </ul></div>
   </div>
 
-  <!-- === Organisations === -->
   <div class="reveal card">
-    <div class="card-title"><span class="badge badge-indigo">S1</span> Les organisations — définition & rôle</div>
-    <div class="card-body">
-      <ul>
-        <li><strong style="color:var(--text)">Scott (1998)</strong> : « Structures sociales créées pour soutenir la poursuite collaborative d'objectifs définis »</li>
-        <li>5 éléments : Technologie · Environnement · Participants · Structure sociale · Objectifs</li>
-        <li>Rôle central dans l'Anthropocène : croissance continue = consommation continue</li>
-        <li>Deux postures possibles :</li>
-      </ul>
-      <div class="grid2" style="margin-top:0.75rem;">
-        <div style="background:var(--bg3);border-radius:var(--radius);padding:0.8rem 1rem;font-size:0.82rem;">
-          <div style="font-weight:600;color:var(--text);margin-bottom:0.3rem">📈 Business case</div>
-          <div style="color:var(--muted)">Enjeux environnementaux <strong style="color:var(--text)">subordonnés</strong> aux objectifs économiques</div>
-        </div>
-        <div style="background:var(--bg3);border-radius:var(--radius);padding:0.8rem 1rem;font-size:0.82rem;">
-          <div style="font-weight:600;color:var(--text);margin-bottom:0.3rem">🌿 Paradoxale</div>
-          <div style="color:var(--muted)">Aucune subordination des enjeux écologiques aux enjeux financiers</div>
-        </div>
+    <div class="card-title"><span class="badge badge-indigo">S1</span> Les organisations — Scott (1998)</div>
+    <div class="card-body"><ul>
+      <li>« Structures sociales créées pour soutenir la poursuite collaborative d'objectifs définis »</li>
+      <li>5 éléments : Technologie · Environnement · Participants · Structure sociale · Objectifs</li>
+      <li>Rôle central dans l'Anthropocène : croissance continue = consommation continue</li>
+    </ul>
+    <div class="grid2" style="margin-top:0.75rem;">
+      <div style="background:var(--bg3);border-radius:var(--radius);padding:0.8rem 1rem;font-size:0.82rem;">
+        <div style="font-weight:600;color:var(--text);margin-bottom:0.3rem">📈 Business case</div>
+        <div style="color:var(--muted)">Enjeux environnementaux <strong style="color:var(--text)">subordonnés</strong> aux objectifs économiques</div>
       </div>
-      <p style="margin-top:0.6rem;font-size:0.8rem;color:var(--muted);font-style:italic">C'est un continuum — une organisation peut se situer n'importe où.</p>
+      <div style="background:var(--bg3);border-radius:var(--radius);padding:0.8rem 1rem;font-size:0.82rem;">
+        <div style="font-weight:600;color:var(--text);margin-bottom:0.3rem">🌿 Paradoxale</div>
+        <div style="color:var(--muted)">Aucune subordination des enjeux écologiques aux enjeux financiers</div>
+      </div>
+    </div>
     </div>
   </div>
 
-  <!-- === Package de contrôle === -->
   <div class="reveal card">
-    <div class="card-title"><span class="badge badge-green">Malmi & Brown 2008</span> Le package de contrôle de gestion</div>
+    <div class="card-title"><span class="badge badge-green">Malmi & Brown 2008</span> Package de contrôle de gestion</div>
     <div class="card-body">
       <p style="margin-bottom:0.75rem;font-size:0.86rem">But : <strong style="color:var(--text)">orienter les comportements</strong> pour atteindre les objectifs organisationnels.</p>
-      <div class="package-flow">
-        <div class="package-flow-inner">
-          <div class="flow-pill fp-1">🌱 Culturel</div>
-          <div class="flow-arrow">→</div>
-          <div class="flow-pill fp-2">📋 Planification</div>
-          <div class="flow-arrow">→</div>
-          <div class="flow-pill fp-3">📊 Cybernétique</div>
-          <div class="flow-arrow">→</div>
-          <div class="flow-pill fp-4">💰 Rémunération</div>
-          <div class="flow-arrow">→</div>
-          <div class="flow-pill fp-5">🏛️ Administratif</div>
-        </div>
-      </div>
+      <div class="package-flow"><div class="package-flow-inner">
+        <div class="flow-pill fp-1">🌱 Culturel</div><div class="flow-arrow">→</div>
+        <div class="flow-pill fp-2">📋 Planification</div><div class="flow-arrow">→</div>
+        <div class="flow-pill fp-3">📊 Cybernétique</div><div class="flow-arrow">→</div>
+        <div class="flow-pill fp-4">💰 Rémunération</div><div class="flow-arrow">→</div>
+        <div class="flow-pill fp-5">🏛️ Administratif</div>
+      </div></div>
       <div class="grid2" style="margin-top:0.5rem;">
-        <div style="font-size:0.82rem;color:var(--muted)">
-          <strong style="color:var(--text)">Usage interactif</strong><br>
-          Faire émerger une stratégie → discussions, échanges
-        </div>
-        <div style="font-size:0.82rem;color:var(--muted)">
-          <strong style="color:var(--text)">Usage diagnostique</strong><br>
-          Déployer & surveiller → objectifs, contrôle des écarts
-        </div>
+        <div style="font-size:0.82rem;color:var(--muted)"><strong style="color:var(--text)">Usage interactif</strong><br>Faire émerger une stratégie → discussions</div>
+        <div style="font-size:0.82rem;color:var(--muted)"><strong style="color:var(--text)">Usage diagnostique</strong><br>Déployer & surveiller → objectifs, écarts</div>
       </div>
     </div>
   </div>
 
-  <!-- === 5 types de contrôle en grille === -->
-  <div class="reveal">
-    <h3 style="font-family:var(--font-head);font-size:1.25rem;margin:1.5rem 0 0.75rem;">Les 5 types de contrôle face à l'Anthropocène</h3>
-  </div>
+  <div class="reveal"><h3 style="font-family:var(--font-head);font-size:1.25rem;margin:1.5rem 0 0.75rem;">Les 5 types de contrôle face à l'Anthropocène</h3></div>
 
   <div class="grid2">
-
-    <!-- Planification -->
     <div class="reveal card">
       <div class="card-title"><span class="badge badge-indigo">S2</span> Planification</div>
-      <div class="card-body">
-        <ul>
-          <li>Contrôle <strong style="color:var(--text)">ex ante</strong> — agit avant les résultats</li>
-          <li>Définit objectifs, priorités, ressources</li>
-          <li><strong style="color:var(--text)">LT</strong> : SWOT, PESTEL, Porter, feuille de route</li>
-          <li><strong style="color:var(--text)">CT</strong> : budget annuel, BSC, Gantt, rolling forecast</li>
-          <li>Hypothèses fragilisées : anticipation · stabilité · coordination</li>
-          <li>Backcasting : partir de 2040–2050 pour remonter</li>
-        </ul>
-      </div>
+      <div class="card-body"><ul>
+        <li>Contrôle <strong style="color:var(--text)">ex ante</strong> — agit avant les résultats</li>
+        <li><strong style="color:var(--text)">LT</strong> : SWOT, PESTEL, Porter, feuille de route</li>
+        <li><strong style="color:var(--text)">CT</strong> : budget, BSC, Gantt, rolling forecast</li>
+        <li>Hypothèses fragilisées : anticipation · stabilité · coordination</li>
+        <li>Backcasting : partir de 2040–2050 pour remonter</li>
+      </ul></div>
     </div>
-
-    <!-- Cybernétique -->
     <div class="reveal card">
       <div class="card-title"><span class="badge badge-blue">S3</span> Cybernétique</div>
       <div class="card-body">
         <div class="loop-diagram">
-          <div class="loop-box">Standards</div>
-          <div class="loop-arrow">→</div>
-          <div class="loop-box">Actions</div>
-          <div class="loop-arrow">→</div>
-          <div class="loop-box">Résultats</div>
-          <div class="loop-arrow">→</div>
-          <div class="loop-box">Ajustements</div>
-          <div class="loop-arrow">↺</div>
+          <div class="loop-box">Standards</div><div class="loop-arrow">→</div>
+          <div class="loop-box">Actions</div><div class="loop-arrow">→</div>
+          <div class="loop-box">Résultats</div><div class="loop-arrow">→</div>
+          <div class="loop-box">Ajustements</div><div class="loop-arrow">↺</div>
         </div>
         <ul>
           <li><strong style="color:var(--text)">Mesurer = sélectionner = exclure</strong></li>
-          <li>Outils : budget, indicateurs financiers, non-financiers, BSC</li>
-          <li>Impacts (org. → écosys.) vs Contraintes (écosys. → org.)</li>
+          <li>Outils : budget, indicateurs fin./non-fin., BSC</li>
+          <li>Impacts (org.→écosys.) vs Contraintes (écosys.→org.)</li>
           <li>BSC classique : environnement = perspective secondaire ⚠️</li>
         </ul>
       </div>
     </div>
-
-    <!-- Rémunération -->
     <div class="reveal card">
       <div class="card-title"><span class="badge badge-amber">S4</span> Rémunération</div>
-      <div class="card-body">
-        <ul>
-          <li>Lien formel performance ↔ récompense (+ ou –)</li>
-          <li>Révèle la <strong style="color:var(--text)">hiérarchie réelle</strong> des priorités</li>
-          <li>Individuel / collectif · intrinsèque / extrinsèque</li>
-          <li>CT : bonus annuels | LT : rémunération différée</li>
-          <li>Continuum Deci & Ryan : externe → introjectée → identifiée → intégrée</li>
-          <li>Si rémunération contredit la planification → planification devient symbolique</li>
-        </ul>
-      </div>
+      <div class="card-body"><ul>
+        <li>Révèle la <strong style="color:var(--text)">hiérarchie réelle</strong> des priorités</li>
+        <li>Individuel / collectif · intrinsèque / extrinsèque</li>
+        <li>CT : bonus annuels | LT : rémunération différée</li>
+        <li>Si rémunération ≠ planification → planification symbolique</li>
+        <li>Deci & Ryan : externe → introjectée → identifiée → intégrée</li>
+      </ul></div>
     </div>
-
-    <!-- Culturel -->
     <div class="reveal card">
       <div class="card-title"><span class="badge badge-green">S5</span> Culturel</div>
-      <div class="card-body">
-        <ul>
-          <li>Internalisation des valeurs (≠ règles formelles)</li>
-          <li>3 leviers : <strong style="color:var(--text)">valeurs / symboles / clans</strong></li>
-          <li>Valeurs → orientent dans l'ambiguïté, donnent une vision LT</li>
-          <li>Symboles → logos, rituels, artefacts, cérémonies</li>
-          <li>Clans → pression par les pairs, socialisation, mentorat</li>
-          <li>"Vrai test" : que fait-on quand écologie ≠ finance ?</li>
-          <li>Risque : conformisme, pensée unique, greenwashing (ex: VW Dieselgate)</li>
-        </ul>
-      </div>
+      <div class="card-body"><ul>
+        <li>Internalisation des valeurs (≠ règles formelles)</li>
+        <li>3 leviers : <strong style="color:var(--text)">valeurs / symboles / clans</strong></li>
+        <li>Valeurs → orientent dans l'ambiguïté, vision LT</li>
+        <li>Symboles → logos, rituels, artefacts</li>
+        <li>Clans → pression par les pairs, socialisation</li>
+        <li>Risque : greenwashing symbolique (ex: TotalEnergies, VW)</li>
+      </ul></div>
     </div>
-
   </div>
 
-  <!-- Administratif — pleine largeur -->
   <div class="reveal card">
     <div class="card-title"><span class="badge badge-red">S6</span> Contrôle administratif</div>
     <div class="card-body">
       <div class="grid3" style="margin-top:0.5rem">
         <div>
           <div style="font-size:0.8rem;font-weight:600;color:var(--text);margin-bottom:0.4rem">🏗️ Structure organisationnelle</div>
-          <ul>
-            <li>Qui fait quoi au quotidien ?</li>
-            <li>Logique silotée (RSE isolé) vs intégrée (écologie dans chaque fiche de poste)</li>
-            <li>Risque : <strong style="color:var(--text)">irresponsabilité organisée</strong></li>
-          </ul>
+          <ul><li>Qui fait quoi ?</li><li>Silotée vs intégrée</li><li>Risque : <strong style="color:var(--text)">irresponsabilité organisée</strong></li></ul>
         </div>
         <div>
           <div style="font-size:0.8rem;font-weight:600;color:var(--text);margin-bottom:0.4rem">🏛️ Gouvernance</div>
-          <ul>
-            <li>Qui décide, devant qui ?</li>
-            <li>Consultatif (surveille, pas de veto) vs Contraignant (veto réel)</li>
-            <li>Statut juridique = seul levier non changeable seul</li>
-          </ul>
+          <ul><li>Qui décide, devant qui ?</li><li>Consultatif vs Contraignant (veto réel)</li><li>Statut juridique = non changeable seul</li></ul>
         </div>
         <div>
           <div style="font-size:0.8rem;font-weight:600;color:var(--text);margin-bottom:0.4rem">📜 Politiques & procédures</div>
-          <ul>
-            <li>Ce qu'on peut/ne peut pas faire</li>
-            <li>Réduit l'ambiguïté décisionnelle</li>
-            <li>Exemples : cahier des charges fournisseurs, procédures ISO</li>
-          </ul>
+          <ul><li>Ce qu'on peut/ne peut pas faire</li><li>Réduit l'ambiguïté décisionnelle</li></ul>
         </div>
       </div>
     </div>
   </div>
-
 </section>
 
 <div class="divider"></div>
 
-<!-- =============================================
-     SECTION 2 — FORMULES & DÉFINITIONS
-============================================= -->
+<!-- ===================== SECTION 2 — FORMULES ===================== -->
 <section id="formules">
   <div class="reveal">
     <div class="section-label"><span class="dot"></span>Section 2</div>
     <h2 class="section-title">Formules & définitions</h2>
-    <p class="section-desc">Les définitions exactes à connaître pour le QCM. Maîtrisez ces formulations.</p>
+    <p class="section-desc">Les définitions exactes à connaître pour le QCM.</p>
   </div>
 
-  <!-- Tableau des définitions -->
   <div class="reveal">
     <div class="table-wrap">
       <table class="rev">
-        <thead>
-          <tr>
-            <th>Concept</th>
-            <th>Définition à retenir</th>
-            <th>Source</th>
-          </tr>
-        </thead>
+        <thead><tr><th>Concept</th><th>Définition</th><th>Source</th></tr></thead>
         <tbody>
-          <!-- === Modifiez ce tableau pour ajouter/supprimer des définitions === -->
-          <tr>
-            <td>Anthropocène</td>
-            <td>Époque géologique où l'humain influence les processus géologiques (≠ Holocène qui débute il y a 12 000 ans)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Contrôle ex ante</td>
-            <td>Contrôle qui agit avant les résultats pour orienter comportements et objectifs (≠ ex post = après coup)</td>
-            <td>Flamholtz et al., 1985</td>
-          </tr>
-          <tr>
-            <td>Boucle cybernétique</td>
-            <td>Processus : standards → mesure de performance → comparaison → renvoi des écarts → ajustement du comportement</td>
-            <td>Green & Welsh, 1988</td>
-          </tr>
-          <tr>
-            <td>Mesurer = …</td>
-            <td>Mesurer = sélectionner = hiérarchiser = <strong style="color:var(--accent)">exclure</strong> (principe central du cours)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Backcasting</td>
-            <td>Planification inversée : partir d'une vision 2040–2050 pour remonter vers les actions présentes</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Irresponsabilité organisée</td>
-            <td>Personne n'est formellement responsable des impacts écologiques → ils sont structurellement ignorés</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Usage interactif</td>
-            <td>Outil de contrôle mobilisé pour faire émerger une stratégie via échanges et discussions</td>
-            <td>Simons, 1995</td>
-          </tr>
-          <tr>
-            <td>Usage diagnostique</td>
-            <td>Outil de contrôle mobilisé pour déployer et surveiller la stratégie via objectifs & contrôle des écarts</td>
-            <td>Simons, 1995</td>
-          </tr>
-          <tr>
-            <td>Impacts écologiques</td>
-            <td>Pressions exercées par l'organisation sur les écosystèmes (ex : CO₂, surface, déchets)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Contraintes écologiques</td>
-            <td>Pressions exercées par les écosystèmes sur l'organisation (ex : sécheresse, raréfaction des ressources)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Organisation</td>
-            <td>« Structures sociales créées par des individus afin de soutenir la poursuite collaborative d'objectifs définis »</td>
-            <td>Scott, 1998</td>
-          </tr>
+          <tr><td>Anthropocène</td><td>Époque géologique où l'humain influence les processus géologiques (≠ Holocène)</td><td></td></tr>
+          <tr><td>Contrôle ex ante</td><td>Contrôle qui agit avant les résultats pour orienter comportements et objectifs</td><td>Flamholtz et al., 1985</td></tr>
+          <tr><td>Boucle cybernétique</td><td>Standards → mesure → comparaison → renvoi des écarts → ajustement du comportement</td><td>Green & Welsh, 1988</td></tr>
+          <tr><td>Mesurer = …</td><td>Mesurer = sélectionner = hiérarchiser = <strong style="color:var(--accent)">exclure</strong></td><td></td></tr>
+          <tr><td>Backcasting</td><td>Planification inversée : partir d'une vision 2040–2050 pour remonter vers les actions présentes</td><td></td></tr>
+          <tr><td>Irresponsabilité organisée</td><td>Personne n'est formellement responsable des impacts écologiques → structurellement ignorés</td><td></td></tr>
+          <tr><td>Usage interactif</td><td>Outil mobilisé pour faire émerger une stratégie via échanges et discussions</td><td>Simons, 1995</td></tr>
+          <tr><td>Usage diagnostique</td><td>Outil mobilisé pour déployer et surveiller la stratégie via objectifs & écarts</td><td>Simons, 1995</td></tr>
+          <tr><td>Impacts écologiques</td><td>Pressions exercées par l'organisation sur les écosystèmes</td><td></td></tr>
+          <tr><td>Contraintes écologiques</td><td>Pressions exercées par les écosystèmes sur l'organisation</td><td></td></tr>
+          <tr><td>Organisation</td><td>« Structures sociales créées pour la poursuite collaborative d'objectifs définis »</td><td>Scott, 1998</td></tr>
         </tbody>
       </table>
     </div>
   </div>
 
-  <!-- QCM Notation -->
   <div class="reveal">
     <div class="qcm-box">
       <div class="qcm-icon">🎯</div>
@@ -979,10 +427,10 @@
         <div class="qcm-title">Logique de notation du QCM final (20 questions)</div>
         <div class="qcm-body">
           — 12 premières bonnes réponses : 0,833 pt chacune → max 10,0 pts<br>
-          — À partir de la 13ème bonne réponse : 1,25 pt chacune<br>
+          — À partir de la 13ème : 1,25 pt chacune<br>
           ─────────────────────────────────────────<br>
-          12 bonnes → 10,0 pts &nbsp;|&nbsp; 14 bonnes → 12,5 pts ≈ 13 pts<br>
-          15 bonnes → 13,75 pts ≈ 14 pts &nbsp;|&nbsp; 16 bonnes → 15,0 pts<br>
+          12 bonnes → 10,0 pts | 14 bonnes → 12,5 pts ≈ 13 pts<br>
+          15 bonnes → 13,75 pts ≈ 14 pts | 16 bonnes → 15,0 pts<br>
           ─────────────────────────────────────────<br>
           → Viser 15–16/20 bonnes réponses pour obtenir 14–15/20
         </div>
@@ -990,443 +438,390 @@
     </div>
   </div>
 
-  <!-- Définitions complémentaires -->
   <div class="reveal card">
-    <div class="card-title">📐 Définitions supplémentaires à maîtriser</div>
+    <div class="card-title">📐 Distinctions clés</div>
     <div class="card-body">
       <dl class="def-list">
-        <dt>Contrôle de planification — Ce qu'il ne fait PAS</dt>
-        <dd>Il ne mesure pas les résultats, ne sanctionne pas, ne corrige pas après coup. Il structure l'action future.</dd>
-
-        <dt>BSC classique (Kaplan & Norton, 1992)</dt>
-        <dd>4 perspectives : financière, client, interne, apprentissage. Sous Anthropocène : l'environnement doit être une condition de faisabilité, pas une perspective secondaire.</dd>
-
         <dt>Contrôle culturel vs administratif</dt>
-        <dd>Culturel = ce que les gens pensent devoir faire (valeurs intériorisées). Administratif = ce que les gens ont le droit de faire (règles formelles).</dd>
-
+        <dd>Culturel = ce que les gens pensent devoir faire (valeurs). Administratif = ce que les gens ont le droit de faire (règles).</dd>
         <dt>Gouvernance consultative vs contraignante</dt>
-        <dd>Consultative : surveille et alerte sans décider. Contraignante : dispose d'un veto réel — peut bloquer un projet.</dd>
+        <dd>Consultative : surveille et alerte sans décider. Contraignante : veto réel — peut bloquer un projet.</dd>
+        <dt>BSC classique sous Anthropocène</dt>
+        <dd>4 perspectives : financière, client, interne, apprentissage. L'environnement doit être une condition de faisabilité, pas une 5ème perspective secondaire.</dd>
       </dl>
     </div>
   </div>
-
 </section>
 
 <div class="divider"></div>
 
-<!-- =============================================
-     SECTION 3 — PIÈGES FRÉQUENTS
-============================================= -->
+<!-- ===================== SECTION 3 — PIÈGES ===================== -->
 <section id="pieges">
   <div class="reveal">
     <div class="section-label"><span class="dot"></span>Section 3</div>
     <h2 class="section-title">Pièges fréquents ⚠️</h2>
-    <p class="section-desc">Les erreurs classiques à éviter dans le QCM — chaque piège est une distinction précise.</p>
+    <p class="section-desc">Les erreurs classiques à éviter dans le QCM.</p>
   </div>
-
-  <!-- === Modifiez/ajoutez des pièges ici === -->
-  <div class="reveal piege-card">
-    <div class="piege-icon">⚡</div>
-    <div class="piege-text"><strong>Confondre cybernétique et planification</strong> — Cybernétique = mesure des écarts en cours de route. Planification = fixation des objectifs en amont (ex ante). Les deux peuvent se lier mais sont distincts.</div>
-  </div>
-
-  <div class="reveal piege-card">
-    <div class="piege-icon">❌</div>
-    <div class="piege-text"><strong>Le contrôle de planification ne mesure PAS les résultats</strong> — Il ne surveille pas, ne sanctionne pas, ne corrige pas après coup. Il structure et oriente ex ante.</div>
-  </div>
-
-  <div class="reveal piege-card">
-    <div class="piege-icon">🏛️</div>
-    <div class="piege-text"><strong>Comité RSE consultatif ≠ pouvoir réel</strong> — Exister ne veut pas dire décider. La vraie question : est-ce que l'organe peut bloquer une décision ? (veto). Sans veto = consultatif = aucun pouvoir.</div>
-  </div>
-
-  <div class="reveal piege-card">
-    <div class="piege-icon">🎭</div>
-    <div class="piege-text"><strong>Valeurs sans indicateurs = cérémonies de façade</strong> — La culture seule ne suffit pas. Les symboles non liés à des mesures réelles deviennent du greenwashing symbolique (exemple AquaNord).</div>
-  </div>
-
-  <div class="reveal piege-card">
-    <div class="piege-icon">📅</div>
-    <div class="piege-text"><strong>Court terme ≠ réalité écologique</strong> — Le budget annuel est une construction managériale. Les écosystèmes ne fonctionnent pas en horizons annuels : effets cumulatifs, non-linéaires, souvent retardés.</div>
-  </div>
-
-  <div class="reveal piege-card">
-    <div class="piege-icon">💸</div>
-    <div class="piege-text"><strong>Bonus CT ↔ objectifs écologiques LT = incohérence systémique</strong> — Si la rémunération contredit les objectifs de planification, la planification devient symbolique. Les vraies priorités = ce qui est récompensé.</div>
-  </div>
-
-  <div class="reveal piege-card">
-    <div class="piege-icon">🌍</div>
-    <div class="piege-text"><strong>"Anthropocène" est un concept contesté</strong> — Tous les humains ne sont pas responsables au même titre. Alternatives proposées : Capitalocene, Econocene, Misanthropocene (Baskin, 2015 / Revkin, 2016).</div>
-  </div>
-
-  <div class="reveal piege-card">
-    <div class="piege-icon">📊</div>
-    <div class="piege-text"><strong>BSC classique = insuffisant sous Anthropocène</strong> — L'environnement y est une perspective parmi 4 (secondaire). Sous contrainte écologique forte, il doit être une condition de faisabilité, pas une perspective optionnelle.</div>
-  </div>
-
-  <div class="reveal piege-card">
-    <div class="piege-icon">🔁</div>
-    <div class="piege-text"><strong>Irréversibilité des seuils écologiques</strong> — Le feedback cybernétique arrive souvent trop tard (ex : eutrophisation d'un lac). Quand l'indicateur devient rouge, le seuil peut déjà être franchi.</div>
-  </div>
-
+  <div class="reveal piege-card"><div class="piege-icon">⚡</div><div class="piege-text"><strong>Confondre cybernétique et planification</strong> — Cybernétique = mesure des écarts en cours de route. Planification = fixation des objectifs en amont (ex ante).</div></div>
+  <div class="reveal piege-card"><div class="piege-icon">❌</div><div class="piege-text"><strong>Le contrôle de planification ne mesure PAS les résultats</strong> — Il ne surveille pas, ne sanctionne pas, ne corrige pas après coup. Il structure et oriente ex ante.</div></div>
+  <div class="reveal piege-card"><div class="piege-icon">🏛️</div><div class="piege-text"><strong>Comité RSE consultatif ≠ pouvoir réel</strong> — La vraie question : peut-il bloquer une décision ? Sans veto = consultatif = aucun pouvoir réel.</div></div>
+  <div class="reveal piege-card"><div class="piege-icon">🎭</div><div class="piege-text"><strong>Valeurs sans indicateurs = cérémonies de façade</strong> — La culture seule ne suffit pas. Symboles non liés à des mesures réelles = greenwashing symbolique.</div></div>
+  <div class="reveal piege-card"><div class="piege-icon">📅</div><div class="piege-text"><strong>Court terme ≠ réalité écologique</strong> — Le budget annuel est une construction managériale. Les effets écologiques sont cumulatifs, non-linéaires, souvent retardés.</div></div>
+  <div class="reveal piege-card"><div class="piege-icon">💸</div><div class="piege-text"><strong>Bonus CT ↔ objectifs écologiques LT = incohérence</strong> — Si rémunération ≠ planification, la planification devient symbolique. Les vraies priorités = ce qui est récompensé.</div></div>
+  <div class="reveal piege-card"><div class="piege-icon">🌍</div><div class="piege-text"><strong>"Anthropocène" est un concept contesté</strong> — Tous les humains ne sont pas responsables au même titre. Alternatives : Capitalocene, Econocene, Misanthropocene.</div></div>
+  <div class="reveal piege-card"><div class="piege-icon">📊</div><div class="piege-text"><strong>BSC classique insuffisant sous Anthropocène</strong> — L'environnement y est secondaire. Sous contrainte écologique forte, il doit être une condition de faisabilité.</div></div>
+  <div class="reveal piege-card"><div class="piege-icon">🔁</div><div class="piege-text"><strong>Irréversibilité des seuils écologiques</strong> — Le feedback cybernétique arrive souvent trop tard. Quand l'indicateur est rouge, le seuil peut déjà être franchi.</div></div>
 </section>
 
 <div class="divider"></div>
 
-<!-- =============================================
-     SECTION 4 — MINI-EXEMPLES
-============================================= -->
+<!-- ===================== SECTION 4 — EXEMPLES ===================== -->
 <section id="exemples">
   <div class="reveal">
     <div class="section-label"><span class="dot"></span>Section 4</div>
     <h2 class="section-title">Mini-exemples concrets</h2>
-    <p class="section-desc">Les cas d'entreprises utilisés en cours pour illustrer chaque type de contrôle.</p>
+    <p class="section-desc">Les cas d'entreprises utilisés en cours.</p>
   </div>
-
   <div class="grid2">
-
-    <!-- === Ajoutez/modifiez les cartes exemples ici === -->
-
-    <!-- Ørsted -->
     <div class="reveal example-card">
-      <!-- Image : remplacez l'URL par une vraie image si vous en avez une -->
-      <img
-        class="example-img"
-        src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?w=640&q=70&fit=crop"
-        alt="Éoliennes offshore – Ørsted"
-        loading="lazy"
-      />
+      <img class="example-img" src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?w=640&q=70&fit=crop" alt="Ørsted" loading="lazy"/>
       <div class="example-body">
         <div class="example-title"><span class="badge badge-indigo">Planification</span> Ørsted</div>
-        <div class="example-desc">
-          Neutralité carbone 2040 validée par SBTi (compatible 1,5 °C).
-          Objectifs intermédiaires : –98 % scopes 1&2 d'ici 2025–2030.
-          Suivi annuel et reporting public → <strong>backcasting opérationnel</strong> : vision LT → cibles annuelles mesurables.
-        </div>
+        <div class="example-desc">Neutralité carbone 2040 validée par SBTi. Objectifs intermédiaires : –98 % scopes 1&2 d'ici 2025–2030. Backcasting opérationnel : vision LT → cibles annuelles mesurables.</div>
       </div>
     </div>
-
-    <!-- AquaNord -->
     <div class="reveal example-card">
-      <img
-        class="example-img"
-        src="https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=640&q=70&fit=crop"
-        alt="Eau en bouteille – AquaNord"
-        loading="lazy"
-      />
+      <img class="example-img" src="https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=640&q=70&fit=crop" alt="AquaNord" loading="lazy"/>
       <div class="example-body">
-        <div class="example-title"><span class="badge badge-green">Culturel</span> AquaNord (cas fictif)</div>
-        <div class="example-desc">
-          Valeur affichée : "l'eau est un bien commun". Réalité : plan +8 %/an de volume, bonus sur marge, nappe phréatique ignorée dans le tableau de bord.
-          → <strong>Greenwashing symbolique</strong>. Water Guardians : clan sans reconnaissance formelle → désintégration.
-        </div>
+        <div class="example-title"><span class="badge badge-green">Culturel</span> AquaNord (fictif)</div>
+        <div class="example-desc">Valeur affichée : "l'eau est un bien commun". Réalité : plan +8 %/an de volume. → Greenwashing symbolique. Water Guardians sans reconnaissance → désintégration.</div>
       </div>
     </div>
-
-    <!-- Triodos -->
     <div class="reveal example-card">
-      <img
-        class="example-img"
-        src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=640&q=70&fit=crop"
-        alt="Gouvernance bancaire – Triodos"
-        loading="lazy"
-      />
+      <img class="example-img" src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=640&q=70&fit=crop" alt="Triodos" loading="lazy"/>
       <div class="example-body">
         <div class="example-title"><span class="badge badge-red">Administratif</span> Triodos Bank</div>
-        <div class="example-desc">
-          La SAAT (fondation indépendante) détient 100 % des droits de vote.
-          Peut bloquer toute décision contraire à la mission sociale et environnementale.
-          → <strong>Veto réel</strong> (pas consultatif). Modèle de gouvernance contraignante.
-        </div>
+        <div class="example-desc">La SAAT détient 100 % des droits de vote. Peut bloquer toute décision contraire à la mission. → Veto réel (gouvernance contraignante).</div>
       </div>
     </div>
-
-    <!-- Patagonia -->
     <div class="reveal example-card">
-      <img
-        class="example-img"
-        src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=640&q=70&fit=crop"
-        alt="Montagne – Patagonia"
-        loading="lazy"
-      />
+      <img class="example-img" src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=640&q=70&fit=crop" alt="Patagonia" loading="lazy"/>
       <div class="example-body">
         <div class="example-title"><span class="badge badge-red">Administratif</span> Patagonia</div>
-        <div class="example-desc">
-          Responsabilité écologique intégrée dans chaque fiche de poste opérationnelle (acheteur, concepteur, logisticien).
-          → <strong>Logique intégrée</strong> (≠ département RSE isolé = logique silotée). Élimination de l'irresponsabilité organisée.
-        </div>
+        <div class="example-desc">Responsabilité écologique dans chaque fiche de poste opérationnelle. → Logique intégrée (≠ RSE isolé = logique silotée). Élimine l'irresponsabilité organisée.</div>
       </div>
     </div>
-
-    <!-- AgriSol -->
     <div class="reveal example-card">
-      <img
-        class="example-img"
-        src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=640&q=70&fit=crop"
-        alt="Agriculture – AgriSol"
-        loading="lazy"
-      />
+      <img class="example-img" src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=640&q=70&fit=crop" alt="AgriSol" loading="lazy"/>
       <div class="example-body">
-        <div class="example-title"><span class="badge badge-amber">Rémunération</span> AgriSol (cas fictif)</div>
-        <div class="example-desc">
-          Ouvriers : prime au tonnage → travail en surrégime par chaleur extrême.
-          Incohérence : objectif "zéro accident" vs rémunération au volume.
-          Solution CT : <strong>prime de résilience climatique</strong> + salaire garanti les jours d'arrêt.
-        </div>
+        <div class="example-title"><span class="badge badge-amber">Rémunération</span> AgriSol (fictif)</div>
+        <div class="example-desc">Ouvriers : prime au tonnage → travail en surrégime par chaleur. Incohérence : objectif "zéro accident" vs rémunération au volume. Solution CT : prime de résilience climatique.</div>
       </div>
     </div>
-
-    <!-- Eutrophisation lac -->
     <div class="reveal example-card">
       <div class="example-img-placeholder">🌊</div>
       <div class="example-body">
         <div class="example-title"><span class="badge badge-blue">Cybernétique</span> Pollution d'un lac</div>
-        <div class="example-desc">
-          Eutrophisation : pollution à l'azote → effets cumulatifs, seuils invisibles.
-          Le feedback arrive après l'irréversibilité.
-          → <strong>L'indicateur devient inutile après le seuil critique</strong>. Illustre la limite du contrôle cybernétique face aux systèmes non-linéaires.
-        </div>
+        <div class="example-desc">Eutrophisation : effets cumulatifs, seuils invisibles, feedback irréversible. → L'indicateur devient inutile après le seuil critique. Limite centrale du contrôle cybernétique.</div>
       </div>
     </div>
-
   </div>
-
-  <!-- Message clé -->
   <div class="reveal" style="margin-top:1.5rem">
     <div class="qcm-box">
       <div class="qcm-icon">💡</div>
       <div class="qcm-content">
         <div class="qcm-title">Message clé du cours</div>
-        <div class="qcm-body" style="font-family:var(--font-body);font-size:0.9rem;font-style:italic;color:var(--text)">
-          "L'Anthropocène transforme le management en problème de choix, et le contrôle de gestion en problème politique."<br>
-          <span style="font-size:0.82rem;color:var(--muted);font-style:normal">— La question n'est pas « faut-il du contrôle ? » mais « que contrôle-t-on, au service de quoi, et au détriment de quoi ? »</span>
-        </div>
+        <div class="qcm-body" style="font-family:var(--font-body);font-size:0.9rem;font-style:italic;color:var(--text)">"L'Anthropocène transforme le management en problème de choix, et le contrôle de gestion en problème politique."<br><span style="font-size:0.82rem;color:var(--muted);font-style:normal">— La question n'est plus "peut-on planifier ?" mais "que choisissons-nous de rendre possible ?"</span></div>
       </div>
     </div>
   </div>
-
 </section>
 
 <div class="divider"></div>
 
-<!-- =============================================
-     SECTION 5 — CHECK-LIST FINALE
-============================================= -->
-<section id="checklist">
+<!-- ===================== SECTION QUIZ ===================== -->
+<section id="quiz-section">
   <div class="reveal">
     <div class="section-label"><span class="dot"></span>Section 5</div>
-    <h2 class="section-title">Check-list finale de révision</h2>
-    <p class="section-desc">Cochez chaque point maîtrisé. La barre de progression se met à jour automatiquement.</p>
+    <h2 class="section-title">Quiz — 30 questions d'examen 🎯</h2>
+    <p class="section-desc quiz-intro">Rédigez votre réponse, révélez la correction, puis évaluez-vous. Score sauvegardé automatiquement.</p>
   </div>
 
-  <!-- Barre de progression -->
-  <div class="reveal">
-    <div class="progress-bar-wrap">
-      <div class="progress-bar" id="progressBar"></div>
+  <div class="reveal quiz-score-bar">
+    <div>
+      <div class="quiz-score-num" id="quizScoreNum">0 / 30</div>
+      <div class="quiz-score-label">bonnes réponses</div>
     </div>
+    <div class="quiz-progress-wrap">
+      <div class="quiz-progress-track"><div class="quiz-progress-fill" id="quizProgressFill" style="width:0%"></div></div>
+      <div class="quiz-progress-text" id="quizProgressText">0 % réussi · 0 répondu</div>
+    </div>
+    <div class="quiz-btn-row">
+      <button class="quiz-btn primary" onclick="revealAll()">Tout révéler</button>
+      <button class="quiz-btn" onclick="resetQuiz()">↺ Réinitialiser</button>
+    </div>
+  </div>
+
+  <div id="quizContainer"></div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ===================== SECTION CHECK-LIST ===================== -->
+<section id="checklist">
+  <div class="reveal">
+    <div class="section-label"><span class="dot"></span>Section 6</div>
+    <h2 class="section-title">Check-list finale de révision</h2>
+    <p class="section-desc">Cochez chaque point maîtrisé.</p>
+  </div>
+  <div class="reveal">
+    <div class="progress-bar-wrap"><div class="progress-bar" id="progressBar"></div></div>
     <div class="progress-label" id="progressLabel">0 / 13 maîtrisés</div>
   </div>
-
-  <!-- === Modifiez/ajoutez des items ici — ajoutez l'attribut data-check sur chaque .check-item === -->
   <div class="checklist-wrap reveal" id="checklist-items">
-
-    <div class="check-item" onclick="toggleCheck(this)">
-      <div class="check-box-custom"><span class="check-tick">✓</span></div>
-      <div class="check-label">Je sais définir les 5 types de contrôle (Malmi & Brown 2008) et les distinguer avec précision</div>
-    </div>
-
-    <div class="check-item" onclick="toggleCheck(this)">
-      <div class="check-box-custom"><span class="check-tick">✓</span></div>
-      <div class="check-label">Je connais les hypothèses de chaque contrôle et comment l'Anthropocène les fragilise</div>
-    </div>
-
-    <div class="check-item" onclick="toggleCheck(this)">
-      <div class="check-box-custom"><span class="check-tick">✓</span></div>
-      <div class="check-label">Je peux décrire la boucle cybernétique en 4 étapes (Green & Welsh, 1988)</div>
-    </div>
-
-    <div class="check-item" onclick="toggleCheck(this)">
-      <div class="check-box-custom"><span class="check-tick">✓</span></div>
-      <div class="check-label">Je distingue impacts et contraintes écologiques et peux citer un exemple de chacun</div>
-    </div>
-
-    <div class="check-item" onclick="toggleCheck(this)">
-      <div class="check-box-custom"><span class="check-tick">✓</span></div>
-      <div class="check-label">Je peux expliquer "mesurer = sélectionner = exclure" avec un exemple concret</div>
-    </div>
-
-    <div class="check-item" onclick="toggleCheck(this)">
-      <div class="check-box-custom"><span class="check-tick">✓</span></div>
-      <div class="check-label">Je connais les 3 leviers du contrôle culturel (valeurs / symboles / clans) et leurs limites</div>
-    </div>
-
-    <div class="check-item" onclick="toggleCheck(this)">
-      <div class="check-box-custom"><span class="check-tick">✓</span></div>
-      <div class="check-label">Je peux identifier une "irresponsabilité organisée" dans un cas concret</div>
-    </div>
-
-    <div class="check-item" onclick="toggleCheck(this)">
-      <div class="check-box-custom"><span class="check-tick">✓</span></div>
-      <div class="check-label">Je distingue gouvernance consultative (surveille) vs contraignante (veto réel)</div>
-    </div>
-
-    <div class="check-item" onclick="toggleCheck(this)">
-      <div class="check-box-custom"><span class="check-tick">✓</span></div>
-      <div class="check-label">Je sais ce qu'est le backcasting et pourquoi il est utile sous Anthropocène</div>
-    </div>
-
-    <div class="check-item" onclick="toggleCheck(this)">
-      <div class="check-box-custom"><span class="check-tick">✓</span></div>
-      <div class="check-label">Je maîtrise la logique de notation du QCM (seuil 12 / bonus au-delà → viser 15–16/20)</div>
-    </div>
-
-    <div class="check-item" onclick="toggleCheck(this)">
-      <div class="check-box-custom"><span class="check-tick">✓</span></div>
-      <div class="check-label">Je connais au moins 2 exemples d'entreprises ou de cas par type de contrôle</div>
-    </div>
-
-    <div class="check-item" onclick="toggleCheck(this)">
-      <div class="check-box-custom"><span class="check-tick">✓</span></div>
-      <div class="check-label">Je peux expliquer pourquoi le BSC classique est insuffisant sous Anthropocène</div>
-    </div>
-
-    <div class="check-item" onclick="toggleCheck(this)">
-      <div class="check-box-custom"><span class="check-tick">✓</span></div>
-      <div class="check-label">Je comprends le message clé : "contrôle de gestion = problème politique sous Anthropocène"</div>
-    </div>
-
+    <div class="check-item" onclick="toggleCheck(this)"><div class="check-box-custom"><span class="check-tick">✓</span></div><div class="check-label">Je sais définir les 5 types de contrôle (Malmi & Brown 2008) et les distinguer avec précision</div></div>
+    <div class="check-item" onclick="toggleCheck(this)"><div class="check-box-custom"><span class="check-tick">✓</span></div><div class="check-label">Je connais les hypothèses de chaque contrôle et comment l'Anthropocène les fragilise</div></div>
+    <div class="check-item" onclick="toggleCheck(this)"><div class="check-box-custom"><span class="check-tick">✓</span></div><div class="check-label">Je peux décrire la boucle cybernétique en 4 étapes (Green & Welsh, 1988)</div></div>
+    <div class="check-item" onclick="toggleCheck(this)"><div class="check-box-custom"><span class="check-tick">✓</span></div><div class="check-label">Je distingue impacts et contraintes écologiques et peux citer un exemple de chacun</div></div>
+    <div class="check-item" onclick="toggleCheck(this)"><div class="check-box-custom"><span class="check-tick">✓</span></div><div class="check-label">Je peux expliquer "mesurer = sélectionner = exclure" avec un exemple concret</div></div>
+    <div class="check-item" onclick="toggleCheck(this)"><div class="check-box-custom"><span class="check-tick">✓</span></div><div class="check-label">Je connais les 3 leviers du contrôle culturel (valeurs / symboles / clans) et leurs limites</div></div>
+    <div class="check-item" onclick="toggleCheck(this)"><div class="check-box-custom"><span class="check-tick">✓</span></div><div class="check-label">Je peux identifier une "irresponsabilité organisée" dans un cas concret</div></div>
+    <div class="check-item" onclick="toggleCheck(this)"><div class="check-box-custom"><span class="check-tick">✓</span></div><div class="check-label">Je distingue gouvernance consultative vs contraignante (veto réel)</div></div>
+    <div class="check-item" onclick="toggleCheck(this)"><div class="check-box-custom"><span class="check-tick">✓</span></div><div class="check-label">Je sais ce qu'est le backcasting et pourquoi il est utile sous Anthropocène</div></div>
+    <div class="check-item" onclick="toggleCheck(this)"><div class="check-box-custom"><span class="check-tick">✓</span></div><div class="check-label">Je maîtrise la logique de notation du QCM (seuil 12 / bonus au-delà → viser 15–16/20)</div></div>
+    <div class="check-item" onclick="toggleCheck(this)"><div class="check-box-custom"><span class="check-tick">✓</span></div><div class="check-label">Je connais au moins 2 exemples d'entreprises ou de cas par type de contrôle</div></div>
+    <div class="check-item" onclick="toggleCheck(this)"><div class="check-box-custom"><span class="check-tick">✓</span></div><div class="check-label">Je peux expliquer pourquoi le BSC classique est insuffisant sous Anthropocène</div></div>
+    <div class="check-item" onclick="toggleCheck(this)"><div class="check-box-custom"><span class="check-tick">✓</span></div><div class="check-label">Je comprends le message clé : "contrôle de gestion = problème politique sous Anthropocène"</div></div>
   </div>
-
-  <!-- Bouton reset check-list -->
   <div class="reveal" style="margin-top:1.25rem;text-align:right">
-    <button
-      onclick="resetChecklist()"
-      style="background:none;border:1px solid var(--border);color:var(--muted);padding:0.45rem 1rem;border-radius:99px;font-size:0.8rem;cursor:pointer;font-family:var(--font-body);transition:border-color 0.2s,color 0.2s;"
-      onmouseover="this.style.borderColor='rgba(110,231,183,0.4)';this.style.color='var(--text)'"
-      onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--muted)'"
-    >
-      ↺ Réinitialiser la check-list
-    </button>
+    <button onclick="resetChecklist()" style="background:none;border:1px solid var(--border);color:var(--muted);padding:0.45rem 1rem;border-radius:99px;font-size:0.8rem;cursor:pointer;font-family:var(--font-body);transition:border-color 0.2s,color 0.2s;" onmouseover="this.style.borderColor='rgba(110,231,183,0.4)';this.style.color='var(--text)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--muted)'">↺ Réinitialiser la check-list</button>
   </div>
-
 </section>
 
 </div><!-- /container -->
 </main>
 
-<!-- =============================================
-     FOOTER — modifiez le texte ici
-============================================= -->
 <footer>
   <p>LINGE1126 · <span>Manager les organisations à l'ère de l'Anthropocène</span></p>
-  <p style="margin-top:0.4rem">Cours de Maxence Postaire · UCLouvain · Plan de révision généré pour l'examen QCM</p>
+  <p style="margin-top:0.4rem">Cours de Maxence Postaire · UCLouvain · Plan de révision + Quiz 30 questions</p>
 </footer>
 
-<!-- =============================================
-     JAVASCRIPT
-============================================= -->
 <script>
-  // === BURGER MENU MOBILE ===
-  const burger = document.getElementById('burger');
-  const mobileMenu = document.getElementById('mobileMenu');
-  burger.addEventListener('click', () => {
-    mobileMenu.classList.toggle('open');
-  });
-  function closeMobile() {
-    mobileMenu.classList.remove('open');
-  }
+// === QUIZ DATA — 30 questions issues des slides ===
+const QUESTIONS = [
+  { q: "Qu'est-ce que l'Anthropocène ?", a: "L'époque géologique caractérisée par l'influence du comportement humain sur les processus géologiques." },
+  { q: "Dans quelle époque géologique étions-nous avant l'Anthropocène, et depuis quand ?", a: "L'Holocène, qui a débuté il y a 12 000 ans (à la dernière glaciation)." },
+  { q: "Quelle est la définition d'une organisation selon Scott (1998) ?", a: "« Des structures sociales créées par des individus afin de soutenir la poursuite collaborative d'objectifs définis. »" },
+  { q: "Quels sont les 5 éléments d'une organisation selon Scott ?", a: "Technologie · Environnement · Participants · Structure sociale · Objectifs." },
+  { q: "Quel est le but du contrôle de gestion selon Malmi & Brown (2008) ?", a: "Orienter les comportements des individus afin d'atteindre les objectifs organisationnels." },
+  { q: "Quels sont les 5 types de contrôle du package de Malmi & Brown ?", a: "Culturel · Planification · Cybernétique · Rémunération · Administratif." },
+  { q: "Le contrôle de planification est-il un contrôle ex ante ou ex post ?", a: "Ex ante — il agit en amont, avant les résultats, en définissant objectifs et priorités." },
+  { q: "Que fait le contrôle de planification ? Que ne fait-il PAS ?", a: "Il fixe les objectifs, priorités et normes. Il ne mesure PAS les résultats, ne sanctionne pas et ne corrige pas après coup." },
+  { q: "Quelles sont les 3 hypothèses fortes du contrôle de planification ?", a: "Anticipation possible · relative stabilité du futur · capacité de coordination des acteurs." },
+  { q: "Quelle est la différence entre planification stratégique et planification opérationnelle ?", a: "Stratégique = long terme (mission, vision, objectifs). Opérationnelle = court terme, actions concrètes (budget, Gantt, calendrier)." },
+  { q: "Qu'est-ce que le backcasting ?", a: "Une planification inversée : partir d'une vision 2040–2050 et remonter vers les actions présentes nécessaires pour l'atteindre." },
+  { q: "Donnez la définition du contrôle cybernétique selon Green & Welsh (1988).", a: "Processus dans lequel une boucle de rétroaction est représentée à l'aide de standards, en mesurant la performance, en comparant aux standards, en renvoyant les écarts et en modifiant le comportement du système." },
+  { q: "Quelles sont les 4 étapes de la boucle cybernétique ?", a: "Standards → Actions → Résultats & analyses → Ajustements (retour aux standards)." },
+  { q: "Quel est le principe central lié à la mesure dans le contrôle cybernétique ?", a: "Mesurer = sélectionner = hiérarchiser = exclure." },
+  { q: "Quels sont les 4 outils classiques du contrôle cybernétique (Malmi & Brown) ?", a: "Budget · Indicateurs financiers · Indicateurs non financiers · Hybrides (ex : Balanced Scorecard)." },
+  { q: "Quelle est la limite du BSC classique sous Anthropocène ?", a: "L'environnement y est une perspective secondaire parmi 4. Sous Anthropocène, il devrait être une condition de faisabilité, pas une perspective optionnelle." },
+  { q: "Quelle est la différence entre impacts et contraintes écologiques ?", a: "Impacts = pressions exercées par l'organisation sur les écosystèmes. Contraintes = pressions exercées par les écosystèmes sur l'organisation." },
+  { q: "Quelle est la fonction du contrôle des rémunérations et récompenses ?", a: "Établir un lien formel entre performance et récompenses (positives ou négatives) pour aligner les comportements avec la stratégie organisationnelle." },
+  { q: "Que révèle la rémunération selon Malmi & Brown ?", a: "Elle révèle la hiérarchie réelle des priorités d'une organisation." },
+  { q: "Si la rémunération contredit la planification, que se passe-t-il ?", a: "La planification devient symbolique — les vrais comportements suivent les incitations, pas les objectifs affichés." },
+  { q: "Quels sont les 3 leviers du contrôle culturel ?", a: "Contrôle par les valeurs · contrôle par les symboles · contrôle par les clans." },
+  { q: "Sur quoi repose le contrôle culturel (distinction fondamentale avec l'administratif) ?", a: "L'internalisation des valeurs — il agit sur ce que les individus pensent devoir faire, même en l'absence de règles formelles." },
+  { q: "Quelle est la différence entre contrôle culturel et contrôle administratif ?", a: "Culturel = ce que les gens pensent devoir faire (valeurs intériorisées). Administratif = ce que les gens ont le droit de faire (règles formelles)." },
+  { q: "Quelles sont les 3 composantes du contrôle administratif ?", a: "Structure organisationnelle · Structure de gouvernance · Politiques et procédures." },
+  { q: "Qu'est-ce que l'irresponsabilité organisée ?", a: "Situation où personne n'est formellement responsable des impacts écologiques — l'absence de responsable clair est elle-même une décision organisationnelle." },
+  { q: "Quelle est la différence entre gouvernance consultative et gouvernance contraignante ?", a: "Consultative : surveille et alerte sans décider (aucun pouvoir réel). Contraignante : dispose d'un veto réel — peut bloquer une décision." },
+  { q: "Qu'est-ce que l'usage interactif d'un outil de contrôle (Simons, 1995) ?", a: "L'outil est mobilisé pour faire émerger une stratégie via des échanges et discussions (≠ usage diagnostique = déployer et surveiller)." },
+  { q: "Pourquoi le court terme budgétaire est-il inadapté aux enjeux écologiques ?", a: "Les effets environnementaux sont cumulatifs, non-linéaires et souvent retardés. Les écosystèmes ne fonctionnent pas en horizons annuels — le court terme est une construction managériale." },
+  { q: "Citez les deux postures possibles d'une organisation face à l'Anthropocène.", a: "'Business case' (enjeux environnementaux subordonnés aux objectifs économiques) vs 'Paradoxale' (pas de subordination). C'est un continuum." },
+  { q: "Quel est le message clé du cours (Postaire) ?", a: "L'Anthropocène transforme le management en problème de choix, et le contrôle de gestion en problème politique. La question n'est plus 'peut-on planifier ?' mais 'que choisissons-nous de rendre possible ?'" }
+];
 
-  // === NAVIGATION ACTIVE LINK ON SCROLL ===
-  const sections = document.querySelectorAll('section[id]');
-  const navLinks = document.querySelectorAll('.nav-links a');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        navLinks.forEach(link => {
-          link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id);
-        });
-      }
-    });
-  }, { rootMargin: '-30% 0px -60% 0px' });
-  sections.forEach(s => observer.observe(s));
+const QUIZ_KEY = 'linge1126_quiz';
+let quizState = {}; // { index: { revealed: bool, correct: bool|null } }
 
-  // === SCROLL REVEAL ANIMATION ===
-  const revealEls = document.querySelectorAll('.reveal');
-  const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry, i) => {
-      if (entry.isIntersecting) {
-        // Stagger siblings slightly
-        const siblings = entry.target.parentElement.querySelectorAll('.reveal');
-        let delay = 0;
-        siblings.forEach((sib, idx) => {
-          if (sib === entry.target) delay = idx * 40;
-        });
-        setTimeout(() => {
-          entry.target.classList.add('visible');
-        }, delay);
-        revealObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.08 });
-  revealEls.forEach(el => revealObserver.observe(el));
+function loadQuizState() {
+  try { quizState = JSON.parse(localStorage.getItem(QUIZ_KEY) || '{}'); } catch(e) { quizState = {}; }
+}
+function saveQuizState() {
+  localStorage.setItem(QUIZ_KEY, JSON.stringify(quizState));
+}
 
-  // === CHECK-LIST INTERACTIVE ===
-  const STORAGE_KEY = 'linge1126_checklist';
-  const checkItems = document.querySelectorAll('.check-item');
-  const progressBar = document.getElementById('progressBar');
-  const progressLabel = document.getElementById('progressLabel');
-  const total = checkItems.length;
+function buildQuiz() {
+  loadQuizState();
+  const container = document.getElementById('quizContainer');
+  container.innerHTML = '';
+  QUESTIONS.forEach((item, i) => {
+    const state = quizState[i] || { revealed: false, correct: null };
+    const card = document.createElement('div');
+    card.className = 'quiz-card reveal' + (state.correct === true ? ' answered-correct' : state.correct === false ? ' answered-wrong' : state.revealed ? ' answered-skipped' : '');
+    card.id = 'qcard-' + i;
+    card.innerHTML = `
+      <div class="quiz-q-header">
+        <div class="quiz-q-num" id="qnum-${i}">${i+1}</div>
+        <div class="quiz-question">${item.q}</div>
+      </div>
+      <div class="quiz-answer-wrap">
+        <textarea class="quiz-user-input" id="qinput-${i}" placeholder="Votre réponse…" ${state.revealed ? 'disabled' : ''}>${state.userText || ''}</textarea>
+        <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-top:0.4rem">
+          <button class="quiz-reveal-btn" id="qreveal-${i}" onclick="revealOne(${i})" ${state.revealed ? 'disabled' : ''}>Voir la réponse</button>
+          ${state.revealed ? `<div class="quiz-self-btns">
+            <button class="quiz-self-btn correct" onclick="markCorrect(${i})" ${state.correct !== null ? 'disabled' : ''}>✓ Correct</button>
+            <button class="quiz-self-btn wrong" onclick="markWrong(${i})" ${state.correct !== null ? 'disabled' : ''}>✗ À revoir</button>
+          </div>` : ''}
+        </div>
+        <div class="quiz-correct-answer ${state.revealed ? 'show' : ''}" id="qanswer-${i}">
+          <div class="ans-label">Réponse attendue</div>
+          ${item.a}
+        </div>
+      </div>`;
+    container.appendChild(card);
 
-  // Load saved state from localStorage
-  function loadChecklist() {
-    try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-      checkItems.forEach((item, i) => {
-        if (saved[i]) item.classList.add('done');
-      });
-    } catch(e) {}
-    updateProgress();
-  }
-
-  function saveChecklist() {
-    const state = Array.from(checkItems).map(item => item.classList.contains('done'));
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  }
-
-  function updateProgress() {
-    const done = document.querySelectorAll('.check-item.done').length;
-    const pct = Math.round((done / total) * 100);
-    progressBar.style.width = pct + '%';
-    progressLabel.textContent = done + ' / ' + total + ' maîtrisés';
-  }
-
-  function toggleCheck(el) {
-    el.classList.toggle('done');
-    updateProgress();
-    saveChecklist();
-  }
-
-  function resetChecklist() {
-    checkItems.forEach(item => item.classList.remove('done'));
-    updateProgress();
-    localStorage.removeItem(STORAGE_KEY);
-  }
-
-  loadChecklist();
-
-  // === SMOOTH SCROLL OFFSET FOR FIXED NAV ===
-  document.querySelectorAll('a[href^="#"]').forEach(a => {
-    a.addEventListener('click', e => {
-      const target = document.querySelector(a.getAttribute('href'));
-      if (target) {
-        e.preventDefault();
-        const top = target.getBoundingClientRect().top + window.scrollY - 70;
-        window.scrollTo({ top, behavior: 'smooth' });
-      }
+    // Save textarea on input
+    const ta = card.querySelector('textarea');
+    ta.addEventListener('input', () => {
+      if (!quizState[i]) quizState[i] = {};
+      quizState[i].userText = ta.value;
+      saveQuizState();
     });
   });
+  updateQuizScore();
+  // Trigger reveal anim for new cards
+  setTimeout(() => {
+    document.querySelectorAll('#quizContainer .reveal').forEach(el => {
+      el.classList.add('visible');
+    });
+  }, 80);
+}
+
+function revealOne(i) {
+  if (!quizState[i]) quizState[i] = {};
+  quizState[i].revealed = true;
+  saveQuizState();
+  // Rebuild just this card
+  const card = document.getElementById('qcard-' + i);
+  const ta = document.getElementById('qinput-' + i);
+  if (ta) { quizState[i].userText = ta.value; }
+  const answer = document.getElementById('qanswer-' + i);
+  const revBtn = document.getElementById('qreveal-' + i);
+  if (answer) answer.classList.add('show');
+  if (revBtn) revBtn.disabled = true;
+  if (ta) ta.disabled = true;
+  card.classList.add('answered-skipped');
+  // Inject self-eval buttons
+  const btnRow = card.querySelector('[style*="display:flex"]');
+  if (btnRow && !btnRow.querySelector('.quiz-self-btns')) {
+    const selfBtns = document.createElement('div');
+    selfBtns.className = 'quiz-self-btns';
+    selfBtns.innerHTML = `<button class="quiz-self-btn correct" onclick="markCorrect(${i})">✓ Correct</button><button class="quiz-self-btn wrong" onclick="markWrong(${i})">✗ À revoir</button>`;
+    btnRow.appendChild(selfBtns);
+  }
+  saveQuizState();
+}
+
+function markCorrect(i) {
+  quizState[i].correct = true;
+  saveQuizState();
+  const card = document.getElementById('qcard-' + i);
+  card.classList.remove('answered-skipped','answered-wrong');
+  card.classList.add('answered-correct');
+  card.querySelectorAll('.quiz-self-btn').forEach(b => b.disabled = true);
+  updateQuizScore();
+}
+
+function markWrong(i) {
+  quizState[i].correct = false;
+  saveQuizState();
+  const card = document.getElementById('qcard-' + i);
+  card.classList.remove('answered-skipped','answered-correct');
+  card.classList.add('answered-wrong');
+  card.querySelectorAll('.quiz-self-btn').forEach(b => b.disabled = true);
+  updateQuizScore();
+}
+
+function updateQuizScore() {
+  const correct = Object.values(quizState).filter(s => s.correct === true).length;
+  const answered = Object.values(quizState).filter(s => s.correct !== null).length;
+  const total = QUESTIONS.length;
+  document.getElementById('quizScoreNum').textContent = correct + ' / ' + total;
+  const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+  document.getElementById('quizProgressFill').style.width = pct + '%';
+  document.getElementById('quizProgressText').textContent = pct + ' % réussi · ' + answered + ' évalué(s)';
+}
+
+function revealAll() {
+  QUESTIONS.forEach((_, i) => {
+    if (!quizState[i] || !quizState[i].revealed) revealOne(i);
+  });
+}
+
+function resetQuiz() {
+  quizState = {};
+  localStorage.removeItem(QUIZ_KEY);
+  buildQuiz();
+}
+
+// === BURGER ===
+const burger = document.getElementById('burger');
+const mobileMenu = document.getElementById('mobileMenu');
+burger.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+function closeMobile() { mobileMenu.classList.remove('open'); }
+
+// === NAV ACTIVE ===
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href')==='#'+entry.target.id));
+  });
+}, { rootMargin: '-30% 0px -60% 0px' });
+sections.forEach(s => observer.observe(s));
+
+// === SCROLL REVEAL ===
+const revealEls = document.querySelectorAll('main .reveal:not(#quizContainer .reveal)');
+const ro = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) { entry.target.classList.add('visible'); ro.unobserve(entry.target); }
+  });
+}, { threshold: 0.08 });
+revealEls.forEach(el => ro.observe(el));
+
+// === CHECK-LIST ===
+const CL_KEY = 'linge1126_checklist';
+const checkItems = document.querySelectorAll('.check-item');
+const progressBar = document.getElementById('progressBar');
+const progressLabel = document.getElementById('progressLabel');
+const total = checkItems.length;
+
+function loadChecklist() {
+  try { const s=JSON.parse(localStorage.getItem(CL_KEY)||'[]'); checkItems.forEach((it,i)=>{if(s[i])it.classList.add('done');}); } catch(e){}
+  updateProgress();
+}
+function saveChecklist() { localStorage.setItem(CL_KEY, JSON.stringify(Array.from(checkItems).map(it=>it.classList.contains('done')))); }
+function updateProgress() {
+  const done=document.querySelectorAll('.check-item.done').length;
+  const pct=Math.round((done/total)*100);
+  progressBar.style.width=pct+'%';
+  progressLabel.textContent=done+' / '+total+' maîtrisés';
+}
+function toggleCheck(el) { el.classList.toggle('done'); updateProgress(); saveChecklist(); }
+function resetChecklist() { checkItems.forEach(it=>it.classList.remove('done')); updateProgress(); localStorage.removeItem(CL_KEY); }
+loadChecklist();
+
+// === SMOOTH SCROLL ===
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-70,behavior:'smooth'});}
+  });
+});
+
+// === INIT QUIZ ===
+buildQuiz();
 </script>
-
 </body>
 </html>
